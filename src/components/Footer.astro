@@ -1,26 +1,16 @@
 ---
-import { Tv, Mail, MessageCircle, Send, MapPin, Lock, ExternalLink, ShieldCheck, CreditCard } from 'lucide-astro';
+import { Tv, Mail, MessageCircle, Send, Lock, ExternalLink, ShieldCheck, CreditCard } from 'lucide-astro';
 
 const currentYear = new Date().getFullYear();
-
-const cities = [
-  { name: 'Madrid', slug: 'madrid', region: 'Comunidad de Madrid' },
-  { name: 'Barcelona', slug: 'barcelona', region: 'Cataluña' },
-  { name: 'Valencia', slug: 'valencia', region: 'Comunidad Valenciana' },
-  { name: 'Sevilla', slug: 'sevilla', region: 'Andalucía' },
-  { name: 'Zaragoza', slug: 'zaragoza', region: 'Aragón' },
-  { name: 'Málaga', slug: 'malaga', region: 'Andalucía' },
-  { name: 'Bilbao', slug: 'bilbao', region: 'País Vasco' },
-  { name: 'Murcia', slug: 'murcia', region: 'Región de Murcia' }
-];
 
 const quickLinks = [
   { name: 'Inicio', href: '/' },
   { name: 'Centro de Partidos (Match Center)', href: '/livescore/' },
   { name: 'Plan 12 Meses (Recomendado)', href: '/#pricing' },
-  { name: 'SmartOne IPTV Reseña & Alternativas', href: '/smartone-iptv/' },
+  { name: 'SmartOne IPTV: Guía y Activación', href: '/smartone-iptv/' },
+  { name: 'IPTV Profesional (Apps Pro y B2B)', href: '/iptv-profesional/' },
+  { name: 'Extra IPTV: Guía y Seguridad APK', href: '/extra-iptv/' },
   { name: 'Lista IPTV España M3U', href: '/lista-iptv-espana/' },
-  { name: 'IPTV Profesional (Bares y Empresas)', href: '/iptv-profesional/' },
   { name: 'Mejor IPTV España 2026', href: '/mejor-iptv-espana/' },
   { name: 'Programa de Recomendados', href: '/referral/' },
   { name: 'Contacto y Soporte', href: '/contact/' }
@@ -33,10 +23,13 @@ const comparisonLinks = [
 ];
 
 const guidesLinks = [
+  { name: 'Guía Completa IPTV en España: Qué Es y Cómo Funciona', href: '/guides/mejor-iptv-espana/' },
+  { name: 'IBO Player en España: Activación y Precios', href: '/guides/ibo-player-espana/' },
+  { name: 'TiviMate IPTV Player: Guía Firestick y Android', href: '/guides/tivimate-iptv-player-guia/' },
+  { name: 'IPTV Smarters Pro: Configuración Xtream Segura', href: '/guides/iptv-smarters-pro-configurar/' },
+  { name: 'Cómo Cambiar DNS en Smart TV y Router (1.1.1.1)', href: '/guides/cambiar-dns-smart-tv-router-iptv/' },
+  { name: 'Lista TDT España M3U Legal (Canales Abiertos)', href: '/guides/lista-tdt-espana-m3u-legal/' },
   { name: '¿Es Legal el IPTV en España? Ley Kangaroo y CNMC', href: '/guides/es-legal-el-iptv-en-espana/' },
-  { name: 'Cómo Ver LaLiga Online en Directo en 2026', href: '/guides/como-ver-laliga-online/' },
-  { name: 'SmartOne IPTV Opiniones: ¿Vale la Pena en 2026?', href: '/guides/smartone-iptv-opiniones/' },
-  { name: 'Mejor IPTV España: Guía de Streaming 4K', href: '/guides/mejor-iptv-espana/' },
   { name: 'Todas las Guías y Tutoriales', href: '/guides/' }
 ];
 
@@ -174,24 +167,14 @@ const legalLinks = [
         </ul>
       </div>
 
-      <!-- Legal & Cobertura Local -->
+      <!-- Legal & Cumplimiento -->
       <div>
         <h4 class="text-white font-bold text-sm tracking-wider uppercase mb-4">Legal & Cumplimiento</h4>
-        <ul class="space-y-2.5 text-xs mb-6">
+        <ul class="space-y-2.5 text-xs">
           {legalLinks.map((link) => (
             <li>
               <a href={link.href} class="text-gray-400 hover:text-white hover:underline transition-colors">
                 {link.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <h4 class="text-white font-bold text-sm tracking-wider uppercase mb-4">Cobertura en España</h4>
-        <ul class="grid grid-cols-2 gap-2 text-xs">
-          {cities.map((city) => (
-            <li>
-              <a href={`/locations/${city.slug}/`} class="text-gray-400 hover:text-[#F59E0B] transition-colors flex items-center gap-1">
-                <MapPin class="w-3 h-3 text-[#DC2626]" /> {city.name}
               </a>
             </li>
           ))}

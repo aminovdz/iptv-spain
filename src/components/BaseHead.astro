@@ -48,10 +48,14 @@ const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
 <meta name="color-scheme" content="dark" />
 
 <!-- SEO Canonical & Hreflang Tags -->
-<link rel="canonical" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="es-ES" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="es" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+{!noindex && (
+  <>
+    <link rel="canonical" href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="es-ES" href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="es" href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="x-default" href={fullCanonicalURL} />
+  </>
+)}
 
 <!-- Custom Favicon & Device Icons -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -67,7 +71,7 @@ const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
 <meta name="author" content="IPTV España" />
 <meta name="publisher" content="IPTV España" />
 {noindex ? (
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="noindex, follow" />
 ) : (
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 )}

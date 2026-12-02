@@ -1,0 +1,312 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import FAQSection from '../components/FAQSection.astro';
+import CTASection from '../components/CTASection.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import {
+  MessageCircle,
+  Smartphone,
+  ShieldAlert,
+  CheckCircle2,
+  BookOpen,
+  Settings,
+  Layers,
+  ArrowRight,
+  Zap
+} from 'lucide-astro';
+
+const currentYear = new Date().getFullYear();
+
+const extraFaqs = [
+  {
+    question: "¿Qué es Extra IPTV (o IPTV Extra Player) y si trae canales incluidos?",
+    answer: "Extra IPTV es el nombre con el que se conoce a distintas variantes de reproductores multimedia IPTV orientados principalmente a Android, móviles y TV Box ligeros. Como ocurre con todos los reproductores legales de este tipo, la aplicación viene vacía por defecto y no incluye canales ni listas M3U preinstaladas."
+  },
+  {
+    question: "¿Es seguro descargar Extra IPTV APK desde páginas externas?",
+    answer: "Debes tener mucha precaución con archivos APK modificados o versiones etiquetadas como 'Extra IPTV Pro Gratis' fuera de Google Play Store, ya que suelen incluir adware invasivo o código malicioso. Siempre es más seguro descargar reproductores verificados desde tiendas oficiales o utilizar alternativas contrastadas como TiviMate, IPTV Smarters Pro o SmartOne IPTV."
+  },
+  {
+    question: "¿Qué formatos de lista admite Extra IPTV?",
+    answer: "Admite carga mediante enlaces M3U / M3U8 estándar y, en sus versiones más recientes, acceso estructurado mediante URL de servidor, usuario y contraseña (Xtream Codes API) junto con soporte para guía EPG."
+  },
+  {
+    question: "¿Funciona Extra IPTV en Smart TV Samsung o LG?",
+    answer: "No de forma nativa, ya que los televisores Samsung (Tizen) y LG (webOS) no ejecutan archivos APK de Android. Para esas pantallas necesitas un reproductor nativo de su tienda oficial como SmartOne IPTV o IBO Player."
+  },
+  {
+    question: "¿Puedo probar una lista estable compatible con Extra IPTV y otros reproductores?",
+    answer: "Sí. En IPTV España te facilitamos una prueba gratuita de 24 horas con enlace M3U y credenciales Xtream Codes compatibles tanto con Extra IPTV en Android como con TiviMate, IPTV Smarters o SmartOne."
+  }
+];
+---
+
+<Layout
+  title={`Extra IPTV en España ${currentYear} — Qué Es, Cómo Configurar, Seguridad APK y Alternativas`}
+  description="Guía completa de Extra IPTV (IPTV Extra Player): qué es, dispositivos compatibles, cómo cargar listas M3U y Xtream, riesgos de APKs externos y mejores alternativas estables en España."
+  canonicalURL="https://iptv-espana.cloud/extra-iptv/"
+  schemaType="page"
+  faqs={extraFaqs}
+>
+  <StickyHeader currentPath="/extra-iptv/" />
+
+  <main class="flex-1 py-14 sm:py-20 bg-[#08090D]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Miga de pan">
+        <a href="/" class="hover:text-white transition-colors">Inicio</a>
+        <span>/</span>
+        <span class="text-[#F59E0B] font-semibold">Extra IPTV</span>
+      </nav>
+
+      <!-- Page Header -->
+      <div class="mb-10 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <span>Análisis Técnico & Guía Práctica {currentYear}</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+          Extra IPTV en España: <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#F59E0B] to-[#DC2626]">Guía de Uso, Seguridad y Alternativas</span>
+        </h1>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+          ¿Buscas información sobre <strong>Extra IPTV</strong> (<em>IPTV Extra Player</em>), su funcionamiento en Android o TV Box y dónde conseguir una lista compatible que no se congele? Analizamos cómo funciona este reproductor, qué riesgos evitar al instalar APKs y cómo combinarlo con un servidor estable en 4K.
+        </p>
+      </div>
+
+      <!-- Featured Snippet Box -->
+      <section class="bg-[#0F111A] border-l-4 border-[#DC2626] p-6 sm:p-8 rounded-r-2xl mb-10 shadow-xl" aria-labelledby="extra-snippet">
+        <h2 id="extra-snippet" class="text-base sm:text-lg font-black text-white mb-2">
+          ¿Qué es Extra IPTV y para qué sirve?
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
+          <strong>Extra IPTV</strong> es un reproductor multimedia ligero para dispositivos Android (smartphones, tablets, Fire TV Stick y Android TV Box) diseñado para abrir canales en directo y contenido bajo demanda mediante enlaces <strong>M3U</strong> o <strong>Xtream Codes</strong>. Al igual que VLC o TiviMate, <strong>no contiene canales propios</strong> y requiere un servicio externo compatible.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-gray-200">
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Ligero para Android y TV Box</span>
+          </div>
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Compatible con M3U y Xtream</span>
+          </div>
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <ShieldAlert class="w-4 h-4 text-amber-400 shrink-0" />
+            <span>Evita APKs "Pro" no oficiales</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table of Contents -->
+      <nav class="bg-[#0F111A]/60 border border-white/[0.08] rounded-2xl p-6 mb-12" aria-label="Índice de la guía Extra IPTV">
+        <div class="font-bold text-white text-xs sm:text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+          <BookOpen class="w-4 h-4 text-[#F59E0B]" />
+          <span>Índice de Contenidos</span>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-gray-300">
+          <li><a href="#como-funciona-extra" class="hover:text-[#F59E0B] transition-colors">1. Cómo funciona Extra IPTV y formatos soportados</a></li>
+          <li><a href="#configurar-extra-iptv" class="hover:text-[#F59E0B] transition-colors">2. Cómo configurar tu lista M3U o Xtream en Extra IPTV</a></li>
+          <li><a href="#seguridad-apk" class="hover:text-[#F59E0B] transition-colors">3. Advertencia de seguridad sobre "Extra IPTV Pro APK"</a></li>
+          <li><a href="#comparativa-alternativas" class="hover:text-[#F59E0B] transition-colors">4. Comparativa: Extra IPTV vs SmartOne vs TiviMate</a></li>
+        </ul>
+      </nav>
+
+      <!-- Banner -->
+      <div class="mb-14 rounded-3xl overflow-hidden border border-white/[0.1] shadow-2xl relative aspect-[21/9] sm:aspect-[16/7] bg-neutral-900 group">
+        <img
+          src="/images/apps-iptv-guide.webp"
+          alt="Guía de aplicaciones y reproductores Extra IPTV en Android, Smart TV y móvil"
+          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          loading="eager"
+          width="1200"
+          height="525"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#08090D] via-transparent to-black/30"></div>
+        <div class="absolute bottom-4 left-6 sm:bottom-6 sm:left-8">
+          <span class="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-[11px] font-bold text-[#F59E0B] border border-white/10 uppercase tracking-wider">
+            Reproductor Android · Listas M3U & Xtream
+          </span>
+        </div>
+      </div>
+
+      <!-- Section 1 -->
+      <section id="como-funciona-extra" class="mb-16 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          1. ¿Cómo funciona Extra IPTV y qué dispositivos son compatibles?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          Muchas personas buscan <strong>Extra IPTV</strong> esperando encontrar un servicio completo con canales ya cargados. En realidad, existen varias aplicaciones en tiendas móviles y repositorios Android bajo nombres como <em>IPTV Extra</em> o <em>Extra IPTV Player</em> cuya única función es actuar como visor de vídeo en red.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <Smartphone class="w-6 h-6 text-[#F59E0B] mb-3" />
+            <h3 class="text-base font-bold text-white mb-2">Móviles y Tablets Android</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Funciona con fluidez en terminales con Android 8 o superior, ideal para ver emisiones en desplazamientos por Wi-Fi o 5G.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <Layers class="w-6 h-6 text-emerald-400 mb-3" />
+            <h3 class="text-base font-bold text-white mb-2">Android TV Box y Firestick</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Ligero en dispositivos con poca memoria RAM (1 GB - 2 GB), aunque en televisores con Fire TV Stick suele rendir mejor TiviMate o IPTV Smarters.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <Zap class="w-6 h-6 text-blue-400 mb-3" />
+            <h3 class="text-base font-bold text-white mb-2">Smart TV Samsung / LG</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              No compatible de forma nativa. Si tienes un televisor Samsung Tizen o LG webOS, te recomendamos utilizar <a href="/smartone-iptv/" class="text-[#F59E0B] hover:underline">SmartOne IPTV</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="configurar-extra-iptv" class="mb-16 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          2. Cómo configurar tu lista en Extra IPTV paso a paso
+        </h2>
+        <div class="space-y-4">
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08] flex gap-4 items-start">
+            <span class="w-8 h-8 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/40 text-[#F59E0B] font-black text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white mb-1">Instala la aplicación desde una tienda oficial</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                Descarga la app desde Google Play Store (o instala una alternativa oficial verificada como IPTV Smarters Pro / Televizo si no aparece disponible en tu región).
+              </p>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08] flex gap-4 items-start">
+            <span class="w-8 h-8 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/40 text-[#F59E0B] font-black text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white mb-1">Elige "Añadir Lista M3U" o "Login con Xtream Codes"</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                Introduce la URL M3U completa o los tres datos de Xtream Codes (Servidor, Usuario y Contraseña) proporcionados por tu proveedor privado. Evita pegar enlaces públicos saturados de foros porque caducan en horas.
+              </p>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08] flex gap-4 items-start">
+            <span class="w-8 h-8 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/40 text-[#F59E0B] font-black text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white mb-1">Ajusta el reproductor interno y los DNS</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                Activa la aceleración por hardware (HW) en los ajustes de reproducción para vídeo 4K/Full HD fluido y configura DNS rápidos (<code>1.1.1.1</code> o <code>8.8.8.8</code>) si experimentas latencia en redes de operadoras españolas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: APK Security Warning -->
+      <section id="seguridad-apk" class="mb-16 scroll-mt-28">
+        <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#1C0E12] to-[#0F111A] border border-red-500/30 shadow-xl">
+          <div class="flex items-center gap-3 mb-3">
+            <ShieldAlert class="w-6 h-6 text-red-400 shrink-0" />
+            <h2 class="text-xl sm:text-2xl font-black text-white">
+              3. Cuidado con los archivos "Extra IPTV Pro APK" de webs no oficiales
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
+            Una gran parte de las búsquedas sobre <em>extra iptv</em> buscan versiones modificadas o "Pro desbloqueadas" gratuitas en formato APK. Descargar instaladores manipulados fuera de Google Play Store conlleva tres riesgos reales:
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-gray-300 list-disc list-inside">
+            <li><strong>Robo de credenciales M3U/Xtream:</strong> Algunos APKs modificados interceptan los datos de servidor de tu suscripción privada y los revenden o saturan tu línea.</li>
+            <li><strong>Adware y consumo en segundo plano:</strong> Ralentizan tu Android TV Box o Firestick con procesos ocultos que consumen tu ancho de banda.</li>
+            <li><strong>Falsas promesas de canales gratis:</strong> Ningún APK desbloqueado convierte un reproductor vacío en un servidor estable 4K.</li>
+          </ul>
+          <p class="text-xs sm:text-sm text-amber-300 mt-4 font-semibold">
+            Recomendación: Utiliza únicamente aplicaciones limpias de tiendas oficiales o consulta nuestra comparativa de <a href="/iptv-profesional/" class="underline hover:text-white">reproductores IPTV profesionales verificados</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4: Comparison -->
+      <section id="comparativa-alternativas" class="mb-16 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          4. Extra IPTV frente a otras aplicaciones y servicio completo
+        </h2>
+        <div class="rounded-3xl bg-[#0F111A] border border-white/[0.08] p-6 sm:p-8 overflow-x-auto shadow-xl mb-10">
+          <table class="w-full text-left text-xs sm:text-sm text-gray-300 min-w-[550px]">
+            <thead>
+              <tr class="border-b border-white/[0.1] text-gray-400 font-bold uppercase text-[11px]">
+                <th class="py-3 px-4">Aspecto</th>
+                <th class="py-3 px-4">Extra IPTV (App)</th>
+                <th class="py-3 px-4">SmartOne / TiviMate</th>
+                <th class="py-3 px-4 text-[#F59E0B]">IPTV España (Servidor 4K)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.05]">
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">¿Incluye canales y contenido?</td>
+                <td class="py-4 px-4 text-gray-400">No (solo reproductor vacío)</td>
+                <td class="py-4 px-4 text-gray-400">No (solo reproductor vacío)</td>
+                <td class="py-4 px-4 text-emerald-400 font-bold">Sí (acceso completo 4K + VOD)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Estabilidad Anti-Freeze 9.8™</td>
+                <td class="py-4 px-4 text-gray-400">Depende de tu lista externa</td>
+                <td class="py-4 px-4 text-gray-400">Depende de tu lista externa</td>
+                <td class="py-4 px-4 text-emerald-400 font-bold">Servidores CDN 10 Gbps (99,9% uptime)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Compatibilidad con Extra IPTV</td>
+                <td class="py-4 px-4">Nativa (M3U / Xtream)</td>
+                <td class="py-4 px-4">Nativa (M3U / Xtream)</td>
+                <td class="py-4 px-4 text-emerald-400 font-bold">100% Compatible con cualquier app</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Soporte Técnico en Español</td>
+                <td class="py-4 px-4 text-gray-400">Sin soporte directo</td>
+                <td class="py-4 px-4 text-gray-400">Documentación en inglés</td>
+                <td class="py-4 px-4 text-emerald-400 font-bold">WhatsApp 24/7 (&lt; 2 min)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Hybrid Info/Commercial CTA -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#1C0E12] via-[#0F111A] to-[#161926] border border-[#DC2626]/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#F59E0B] block mb-1">Prueba de Compatibilidad 24 Horas</span>
+            <h3 class="text-xl sm:text-2xl font-black text-white mb-2">¿Buscas una lista estable para Extra IPTV o TiviMate?</h3>
+            <p class="text-xs sm:text-sm text-gray-300 max-w-xl leading-relaxed">
+              Solicita tu acceso de prueba gratuito durante 24 horas en formato M3U y Xtream Codes. Además, en nuestros planes de 6 y 12 meses activamos tu reproductor VIP de Smart TV gratis.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a
+              href="https://wa.me/213550592200?text=Hola%21+Deseo+probar+gratis+24h+una+lista+compatible+con+Extra+IPTV."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#B91C1C] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-all"
+            >
+              <MessageCircle class="w-4 h-4 text-emerald-300" />
+              <span>Solicitar Prueba 24h Gratis</span>
+            </a>
+            <a
+              href="/#pricing"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#0F111A] border border-white/[0.15] hover:border-[#F59E0B] text-white font-bold text-xs uppercase tracking-wider transition-all"
+            >
+              <span>Ver Planes desde 8 €</span>
+              <ArrowRight class="w-4 h-4 text-[#F59E0B]" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <FAQSection faqs={extraFaqs} />
+
+      <!-- Final CTA -->
+      <CTASection />
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

@@ -16,6 +16,7 @@ const guidesCollection = defineCollection({
     category: z.string().default('Guías & Consejos'),
     targetKeyword: z.string().optional(),
     quickSummary: z.string().optional(),
+    keyPoints: z.array(z.string()).optional(),
     toc: z.array(z.object({
       title: z.string(),
       anchor: z.string()

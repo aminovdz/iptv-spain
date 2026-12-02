@@ -146,6 +146,7 @@ const { city } = Astro.props;
   canonicalURL={`https://iptv-espana.cloud/locations/${city.slug}/`}
   schemaType="city"
   cityName={city.name}
+  noindex={true}
 >
   <StickyHeader currentPath={`/locations/${city.slug}/`} />
 

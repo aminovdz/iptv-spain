@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { fetchLiveScoresFromESPN } from '../../utils/sports';
 
-export const prerender = true;
+export const prerender = false;
 
 export const GET: APIRoute = async () => {
   const matches = await fetchLiveScoresFromESPN();

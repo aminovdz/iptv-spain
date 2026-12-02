@@ -13,10 +13,22 @@ export default defineConfig({
   }),
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404') && !page.includes('/admin'),
-      changefreq: 'daily',
-      priority: 0.9,
-      lastmod: new Date()
+      customPages: ['https://iptv-espana.cloud/livescore/'],
+      filter: (page) => {
+        const excludedPaths = [
+          '/404',
+          '/admin',
+          '/landing-v2/',
+          '/landing-v3/',
+          '/locations/',
+          '/privacy/',
+          '/terms/',
+          '/dmca/',
+          '/disclaimer/',
+          '/refund/',
+        ];
+        return !excludedPaths.some((excluded) => page.includes(excluded));
+      },
     })
   ],
   vite: {

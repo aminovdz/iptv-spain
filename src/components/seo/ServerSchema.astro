@@ -2,7 +2,7 @@
 // src/components/seo/ServerSchema.astro
 // Executed 100% on the server before the HTML is sent to the client.
 interface Props {
-  type?: 'home' | 'product' | 'article' | 'city';
+  type?: 'home' | 'product' | 'article' | 'city' | 'page';
   title?: string;
   description?: string;
   url?: string;
@@ -15,11 +15,11 @@ interface Props {
 }
 
 const {
-  type = 'home',
+  type = 'page',
   title = 'IPTV España — Streaming 4K Estable y Sin Cortes',
   description = 'Servicio premium de IPTV en España con tecnología Anti-Freeze 9.8™, LaLiga en directo, 99.9% de uptime y soporte 24/7 en español.',
   url = Astro.url.href,
-  image = 'https://iptv-espana.cloud/images/og-banner.webp',
+  image = '/images/og-banner.webp',
   datePublished,
   dateModified,
   authorName = 'Equipo Editorial IPTV España',
@@ -39,7 +39,12 @@ try {
   cleanSchemaUrl = u.toString();
 } catch {}
 
-// 1. Organization & WebSite Entity Graph
+let resolvedImage = `${siteUrl}/images/og-banner.webp`;
+try {
+  resolvedImage = new URL(image, siteUrl).toString();
+} catch {}
+
+// 1. Organization Entity
 const organizationSchema = {
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
@@ -72,12 +77,24 @@ const organizationSchema = {
   ]
 };
 
-// 2. Product & Service Schema with Verified AggregateRating
-const productSchema = {
+// 2. WebSite Entity
+const webSiteSchema = {
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  "url": `${siteUrl}/`,
+  "name": "IPTV España",
+  "inLanguage": "es-ES",
+  "publisher": {
+    "@id": `${siteUrl}/#organization`
+  }
+};
+
+// 3. Product & Service Schema (Strictly scoped to explicit product/offer pages)
+const productSchema = type === 'product' ? {
   "@type": "Product",
-  "@id": `${siteUrl}/#product`,
-  "name": `${title} - IPTV España`,
-  "image": image,
+  "@id": `${cleanSchemaUrl}#product`,
+  "name": "Suscripción IPTV España 4K",
+  "image": resolvedImage,
   "description": description,
   "brand": {
     "@type": "Brand",
@@ -171,9 +188,9 @@ const productSchema = {
       }
     ]
   }
-};
+} : null;
 
-// 3. BreadcrumbList Schema
+// 4. BreadcrumbList Schema
 const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   "itemListElement": [
@@ -181,7 +198,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Inicio",
-      "item": siteUrl
+      "item": `${siteUrl}/`
     },
     ...(cleanSchemaUrl !== `${siteUrl}/` ? [{
       "@type": "ListItem",
@@ -192,7 +209,7 @@ const breadcrumbSchema = {
   ]
 };
 
-// 4. FAQPage Schema (Matches exactly visible H3 FAQ items)
+// 5. FAQPage Schema (Matches visible FAQ items)
 const faqSchema = faqs.length > 0 ? {
   "@type": "FAQPage",
   "mainEntity": faqs.map(faq => ({
@@ -205,12 +222,12 @@ const faqSchema = faqs.length > 0 ? {
   }))
 } : null;
 
-// 5. Article / BlogPosting Schema (For Guides & Blog Posts)
+// 6. Article / BlogPosting Schema (For Guides & Blog Posts)
 const articleSchema = type === 'article' ? {
   "@type": "BlogPosting",
   "headline": title,
   "description": description,
-  "image": image,
+  "image": resolvedImage,
   "datePublished": datePublished || new Date().toISOString(),
   "dateModified": dateModified || new Date().toISOString(),
   "author": {
@@ -227,14 +244,16 @@ const articleSchema = type === 'article' ? {
   }
 } : null;
 
-// 6. Local Business Schema for City Landing Pages
+// 7. Local Service Area Schema for City Landing Pages
 const localBusinessSchema = type === 'city' && cityName ? {
-  "@type": "LocalBusiness",
-  "@id": `${cleanSchemaUrl}#localbusiness`,
+  "@type": "Service",
+  "@id": `${cleanSchemaUrl}#localservice`,
   "name": `IPTV España en ${cityName}`,
   "description": `Servicio de IPTV y streaming 4K de alta velocidad disponible en ${cityName} y alrededores.`,
   "url": cleanSchemaUrl,
-  "telephone": "+213-550-59-22-00",
+  "provider": {
+    "@id": `${siteUrl}/#organization`
+  },
   "areaServed": {
     "@type": "City",
     "name": cityName,
@@ -242,8 +261,7 @@ const localBusinessSchema = type === 'city' && cityName ? {
       "@type": "Country",
       "name": "España"
     }
-  },
-  "priceRange": "8,00 € - 55,00 €"
+  }
 } : null;
 
 // Assemble full JSON-LD Graph
@@ -251,8 +269,9 @@ const schemaGraph = {
   "@context": "https://schema.org",
   "@graph": [
     organizationSchema,
-    productSchema,
+    webSiteSchema,
     breadcrumbSchema,
+    ...(productSchema ? [productSchema] : []),
     ...(faqSchema ? [faqSchema] : []),
     ...(articleSchema ? [articleSchema] : []),
     ...(localBusinessSchema ? [localBusinessSchema] : [])

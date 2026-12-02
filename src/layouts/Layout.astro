@@ -9,7 +9,7 @@ interface Props {
   keywords?: string | string[];
   image?: string;
   type?: 'website' | 'article';
-  schemaType?: 'home' | 'product' | 'article' | 'city';
+  schemaType?: 'home' | 'product' | 'article' | 'city' | 'page';
   publishedTime?: string;
   modifiedTime?: string;
   authorName?: string;
@@ -29,7 +29,7 @@ const {
   keywords,
   image = "/images/og-banner.webp",
   type = "website",
-  schemaType = "home",
+  schemaType = "page",
   publishedTime,
   modifiedTime,
   authorName = "Equipo Editorial IPTV España",
@@ -58,18 +58,20 @@ const {
     />
 
     <!-- 100% Server-Side Injected JSON-LD Schema (Zero Client JS) -->
-    <ServerSchema
-      type={schemaType}
-      title={title}
-      description={description}
-      url={canonicalURL ? canonicalURL.toString() : Astro.url.href}
-      image={image}
-      datePublished={publishedTime}
-      dateModified={modifiedTime}
-      authorName={authorName}
-      faqs={faqs}
-      cityName={cityName}
-    />
+    {!noindex && (
+      <ServerSchema
+        type={schemaType}
+        title={title}
+        description={description}
+        url={canonicalURL ? canonicalURL.toString() : Astro.url.href}
+        image={image}
+        datePublished={publishedTime}
+        dateModified={modifiedTime}
+        authorName={authorName}
+        faqs={faqs}
+        cityName={cityName}
+      />
+    )}
 
     {schema && (
       Array.isArray(schema) 

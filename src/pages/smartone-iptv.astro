@@ -6,61 +6,127 @@ import FAQSection from '../components/FAQSection.astro';
 import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
-import { MessageCircle } from 'lucide-astro';
+import {
+  MessageCircle,
+  Tv,
+  KeyRound,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  BookOpen,
+  Settings,
+  Wifi,
+  ArrowRight
+} from 'lucide-astro';
 
 const currentYear = new Date().getFullYear();
 
 const smartOneFaqs = [
   {
-    question: "¿Qué es SmartOne IPTV y cómo se diferencia de un proveedor de contenidos?",
-    answer: "SmartOne IPTV es principalmente una aplicación reproductora multimedia disponible para Smart TV (Samsung, LG, etc.). No incluye listas de canales por sí misma a menos que contrates un proveedor de servicio IPTV compatible que suministre la señal y el soporte técnico."
+    question: "¿Qué es SmartOne IPTV y si incluye canales de televisión?",
+    answer: "SmartOne IPTV es exclusivamente una aplicación reproductora multimedia para Smart TV (Samsung, LG, Hisense) y dispositivos Android/Fire TV. Al instalarla viene completamente vacía: no incluye canales, películas ni suscripciones propias. Para reproducir contenido necesitas cargar tu propia lista M3U o credenciales Xtream Codes de un proveedor compatible."
   },
   {
-    question: "¿Por qué los usuarios de SmartOne buscan alternativas?",
-    answer: "Muchos usuarios experimentan dificultades a la hora de renovar la licencia de la app (requiere pagos en divisas extranjeras) o sufren cortes de streaming cuando su lista de canales no cuenta con tecnología Anti-Freeze dedicada."
+    question: "¿Cuánto cuesta la licencia de SmartOne IPTV tras la prueba de 14 días?",
+    answer: "La aplicación ofrece un periodo de prueba gratuito de unos 14 a 15 días por dispositivo. Una vez finalizado, requiere una licencia por dirección MAC de aproximadamente 2,50 € al año o unos 12,99 € en modalidad vitalicia (pago único por televisor). Este pago desbloquea únicamente el reproductor."
   },
   {
-    question: "¿Es IPTV España 100% compatible con la app SmartOne IPTV?",
-    answer: "Sí, nuestro servicio se conecta de forma inmediata y automática con SmartOne IPTV mediante dirección MAC o mediante listas M3U / API Xtream Codes."
+    question: "¿Por qué SmartOne IPTV muestra el error 'Check Playlist' o 'Failed to load'?",
+    answer: "El mensaje 'Check Playlist' aparece cuando el enlace M3U tiene un error tipográfico, la suscripción vinculada a esa URL ha caducado, o los DNS del operador de internet bloquean el dominio del servidor. Verificar el enlace en el portal de carga de SmartOne y cambiar los DNS del televisor a 1.1.1.1 suele resolverlo."
   },
   {
-    question: "¿Ofrecen prueba gratuita para probar en SmartOne IPTV?",
-    answer: "Sí, puedes solicitar una prueba gratuita de 24 horas vía WhatsApp para verificar la calidad en 4K y la ausencia de cortes en la aplicación SmartOne de tu Smart TV."
+    question: "¿Cómo encuentro la dirección MAC de mi SmartOne IPTV?",
+    answer: "Solo tienes que abrir la aplicación SmartOne IPTV en tu televisor. La dirección MAC (o Device ID/MAC Address, con formato parecido a aa:bb:cc:11:22:33) aparece visible directamente en la pantalla de bienvenida o dentro del menú Settings / Account Info."
+  },
+  {
+    question: "¿Por qué mi banco en España rechaza el pago de la licencia de SmartOne?",
+    answer: "Algunos usuarios en España sufren bloqueos preventivos al intentar pagar en pasarelas internacionales en divisas extranjeras. Si contratas nuestro Plan de 6 o 12 Meses en IPTV España, incluimos la activación del reproductor VIP sin coste adicional y con pago seguro en euros."
+  },
+  {
+    question: "¿Es compatible IPTV España con la aplicación SmartOne IPTV?",
+    answer: "Sí, al 100%. Puedes utilizar tu lista privada mediante enlace M3U o API Xtream Codes directamente en SmartOne IPTV, y solicitar una prueba gratuita de 24 horas por WhatsApp para verificar el funcionamiento en tu televisor."
   }
 ];
 ---
 
 <Layout
-  title={`SmartOne IPTV Reseña y Alternativas 2026 — Opiniones y Precios`}
-  description="Análisis honesto de SmartOne IPTV en España: precios, opiniones reales de usuarios, pros y contras, y la mejor alternativa en 4K sin cortes con activación inmediata."
+  title={`SmartOne IPTV en España ${currentYear}: Qué Es, Cómo Instalar, Activar y Opiniones`}
+  description="Guía completa de SmartOne IPTV en español: cómo descargar en Samsung/LG, encontrar tu dirección MAC, cargar listas M3U/Xtream, precios de licencia, solución a 'Check Playlist' y opiniones."
   canonicalURL="https://iptv-espana.cloud/smartone-iptv/"
-  schemaType="product"
+  schemaType="page"
   faqs={smartOneFaqs}
 >
   <StickyHeader currentPath="/smartone-iptv/" />
 
-  <main class="flex-1 py-16 sm:py-24 bg-[#08090D]">
+  <main class="flex-1 py-14 sm:py-20 bg-[#08090D]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Miga de pan">
+        <a href="/" class="hover:text-white transition-colors">Inicio</a>
+        <span>/</span>
+        <span class="text-[#F59E0B] font-semibold">SmartOne IPTV</span>
+      </nav>
+
       <!-- Page Header -->
-      <div class="mb-12 text-center max-w-3xl mx-auto">
+      <div class="mb-10 text-center max-w-3xl mx-auto">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-wider mb-4">
-          <span>Reseña Editorial Independiente {currentYear}</span>
+          <span>Guía Completa & Tutorial Oficial {currentYear}</span>
         </div>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-4">
-          SmartOne IPTV en España: <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#F59E0B] to-[#DC2626]">Opiniones, Precios y Mejor Alternativa</span>
+          SmartOne IPTV en España: <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#F59E0B] to-[#DC2626]">Cómo Instalar, Activar y Configurar</span>
         </h1>
-        <p class="text-sm sm:text-base text-gray-400 leading-relaxed">
-          Analizamos en profundidad el rendimiento de SmartOne IPTV, sus limitaciones durante partidos de máxima audiencia y cómo conseguir la mejor experiencia de streaming en 4K sin cortes.
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+          Con más de 6.600 búsquedas mensuales, <strong>SmartOne IPTV</strong> es uno de los reproductores más descargados en televisores Samsung y LG en España. En esta guía paso a paso te explicamos cómo instalarlo, localizar tu MAC, cargar listas M3U/Xtream, activar la licencia y solucionar cortes o el error <em>Check Playlist</em>.
         </p>
       </div>
 
+      <!-- Featured Snippet Box -->
+      <section class="bg-[#0F111A] border-l-4 border-[#DC2626] p-6 sm:p-8 rounded-r-2xl mb-10 shadow-xl" aria-labelledby="smartone-snippet">
+        <h2 id="smartone-snippet" class="text-base sm:text-lg font-black text-white mb-2">
+          Resumen rápido: ¿Qué es SmartOne IPTV y cómo funciona?
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
+          <strong>SmartOne IPTV</strong> es un reproductor multimedia compatible con Smart TV (Samsung Tizen, LG webOS, Hisense VIDAA) y dispositivos Android. <strong>La app no incluye canales ni contenido preinstalado</strong>: actúa como interfaz donde cargas tu lista M3U o credenciales Xtream Codes mediante la dirección MAC única de tu televisor.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-gray-200">
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Prueba de app gratis 14 días</span>
+          </div>
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Licencia ~2,50 €/año o ~12,99 € vitalicia</span>
+          </div>
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Compatible con M3U y Xtream Codes</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table of Contents -->
+      <nav class="bg-[#0F111A]/60 border border-white/[0.08] rounded-2xl p-6 mb-12" aria-label="Índice de la guía SmartOne">
+        <div class="font-bold text-white text-xs sm:text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+          <BookOpen class="w-4 h-4 text-[#F59E0B]" />
+          <span>Índice de Contenidos</span>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-gray-300">
+          <li><a href="#que-es-smartone" class="hover:text-[#F59E0B] transition-colors">1. Qué es SmartOne IPTV y dispositivos compatibles</a></li>
+          <li><a href="#como-instalar-smartone" class="hover:text-[#F59E0B] transition-colors">2. Cómo instalar SmartOne en Samsung, LG y Firestick</a></li>
+          <li><a href="#cargar-lista-mac" class="hover:text-[#F59E0B] transition-colors">3. Cómo encontrar tu MAC y subir listas M3U / Xtream</a></li>
+          <li><a href="#precios-activacion" class="hover:text-[#F59E0B] transition-colors">4. Precios, prueba de 14 días y activación</a></li>
+          <li><a href="#solucion-errores" class="hover:text-[#F59E0B] transition-colors">5. Solución a errores ("Check Playlist", cortes y EPG)</a></li>
+          <li><a href="#opiniones-comparativa" class="hover:text-[#F59E0B] transition-colors">6. Opiniones reales y comparativa frente a TiviMate / IBO</a></li>
+        </ul>
+      </nav>
+
       <!-- Cinematic Feature Banner -->
-      <div class="mb-12 rounded-3xl overflow-hidden border border-white/[0.1] shadow-2xl relative aspect-[21/9] sm:aspect-[16/7] bg-neutral-900 group">
-        <img 
-          src="/images/smartone-iptv-interfaz.webp" 
-          alt="Interfaz del reproductor SmartOne IPTV en Smart TV Samsung y LG con canales en 4K" 
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+      <div class="mb-14 rounded-3xl overflow-hidden border border-white/[0.1] shadow-2xl relative aspect-[21/9] sm:aspect-[16/7] bg-neutral-900 group">
+        <img
+          src="/images/smartone-iptv-interfaz.webp"
+          alt="Interfaz del reproductor SmartOne IPTV en Smart TV Samsung y LG con guía de canales EPG"
+          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           loading="eager"
           width="1200"
           height="525"
@@ -68,77 +134,322 @@ const smartOneFaqs = [
         <div class="absolute inset-0 bg-gradient-to-t from-[#08090D] via-transparent to-black/30"></div>
         <div class="absolute bottom-4 left-6 sm:bottom-6 sm:left-8">
           <span class="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-[11px] font-bold text-[#F59E0B] border border-white/10 uppercase tracking-wider">
-            Reproductor Multimedia Smart TV
+            Reproductor Smart TV · Samsung, LG y Hisense
           </span>
         </div>
       </div>
 
-      <!-- Verdict Banner -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#1C0E12] via-[#0F111A] to-[#161926] border border-[#DC2626]/40 mb-12 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <!-- Section 1: What is SmartOne -->
+      <section id="que-es-smartone" class="mb-16 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          1. ¿Qué es SmartOne IPTV y en qué televisores funciona?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-4">
+          A diferencia de los reproductores exclusivos de Android (que requieren televisores con Google TV o Amazon Fire Stick), <strong>SmartOne IPTV</strong> fue desarrollado nativamente para sistemas operativos cerrados de televisores inteligentes. Su gran popularidad en España se debe a que aparece directamente en la tienda oficial de aplicaciones de tu tele sin tener que usar cables ni memoria USB.
+        </p>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          Es importante diferenciar entre el <strong>reproductor</strong> y el <strong>proveedor de señal</strong>: pagar la activación de SmartOne únicamente habilita la aplicación en tu televisor; seguirás necesitando una suscripción o lista M3U válida para visualizar contenido.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <Tv class="w-5 h-5 text-[#F59E0B] mb-2" />
+            <h3 class="font-bold text-white text-sm mb-1">Samsung Smart TV</h3>
+            <p class="text-gray-400">Modelos con Tizen OS y Orsay desde la tienda Samsung Apps.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <Tv class="w-5 h-5 text-[#DC2626] mb-2" />
+            <h3 class="font-bold text-white text-sm mb-1">LG Smart TV</h3>
+            <p class="text-gray-400">Compatible con webOS y Netcast directamente en LG Content Store.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <Tv class="w-5 h-5 text-emerald-400 mb-2" />
+            <h3 class="font-bold text-white text-sm mb-1">Hisense / Vestel</h3>
+            <p class="text-gray-400">Disponible en televisores con sistema VIDAA, Foxxum y VEWD.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <Tv class="w-5 h-5 text-blue-400 mb-2" />
+            <h3 class="font-bold text-white text-sm mb-1">Android TV & Fire TV</h3>
+            <p class="text-gray-400">También funciona en Google TV, Android Box y Amazon Fire Stick.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: How to Install -->
+      <section id="como-instalar-smartone" class="mb-16 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          2. Cómo descargar e instalar SmartOne IPTV paso a paso
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <h3 class="text-base font-bold text-white mb-3">En Smart TV Samsung o LG</h3>
+            <ol class="space-y-2.5 text-xs sm:text-sm text-gray-300 list-decimal list-inside leading-relaxed">
+              <li>Pulsa el botón <strong>Home / Smart Hub</strong> en el mando de tu televisor.</li>
+              <li>Abre la tienda oficial (<strong>Apps</strong> en Samsung o <strong>LG Content Store</strong> en LG).</li>
+              <li>Pulsa el icono de lupa e introduce <code>SmartOne IPTV</code>.</li>
+              <li>Selecciona <strong>Instalar / Descargar</strong> y espera unos segundos.</li>
+              <li>Abre la aplicación: se mostrará automáticamente tu <strong>dirección MAC</strong> y la prueba de 14 días.</li>
+            </ol>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <h3 class="text-base font-bold text-white mb-3">En Android TV o Fire TV Stick</h3>
+            <ol class="space-y-2.5 text-xs sm:text-sm text-gray-300 list-decimal list-inside leading-relaxed">
+              <li>Accede a <strong>Google Play Store</strong> (Android TV) o <strong>Amazon Appstore</strong>.</li>
+              <li>Busca <strong>SmartOne IPTV</strong> en el catálogo de aplicaciones.</li>
+              <li>Si no aparece en tu región de Firestick, puedes usar alternativas superiores en Android como <strong>TiviMate</strong> o <strong>IPTV Smarters Pro</strong> (consulta nuestra <a href="/iptv-profesional/" class="text-[#F59E0B] hover:underline">guía de reproductores pro</a>).</li>
+              <li>Abre la app y anota el identificador MAC / Device Key que aparece en pantalla.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: MAC & Upload Playlist -->
+      <section id="cargar-lista-mac" class="mb-16 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          3. Cómo encontrar tu MAC y cargar tu lista M3U o Xtream Codes
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          La ventaja de SmartOne IPTV es que no tienes que escribir direcciones URL largas con el mando a distancia de la tele. Todo se gestiona cómodamente desde tu teléfono móvil o navegador web en cuatro pasos:
+        </p>
+
+        <div class="space-y-4">
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08] flex gap-4 items-start">
+            <span class="w-8 h-8 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/40 text-[#F59E0B] font-black text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white mb-1">Localiza tu dirección MAC en el televisor</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                Al abrir SmartOne IPTV verás en pantalla una secuencia alfanumérica de 6 pares separados por dos puntos (por ejemplo, <code>a4:3b:2c:99:1f:08</code>). Si ya estás dentro de los menús, entra en <em>Settings → Account Info</em> para consultarla.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08] flex gap-4 items-start">
+            <span class="w-8 h-8 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/40 text-[#F59E0B] font-black text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white mb-1">Accede al portal web oficial de SmartOne Playlist</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                Desde el navegador de tu móvil u ordenador, entra en la sección de gestión de listas de <code>smartone-iptv.com</code> (pestaña <em>SmartOne Playlist / Upload Playlist</em>).
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08] flex gap-4 items-start">
+            <span class="w-8 h-8 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/40 text-[#F59E0B] font-black text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white mb-1">Introduce tus datos (Xtream Codes o M3U)</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                Escribe la dirección MAC de tu tele, asigna un nombre a la lista (p. ej. <em>TV Salón</em>) y elige entre pegar la URL completa <strong>M3U Plus</strong> o introducir los datos separados de <strong>Xtream Codes API</strong> (Servidor, Usuario y Contraseña). Pulsa en <em>Add / Save Playlist</em>.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08] flex gap-4 items-start">
+            <span class="w-8 h-8 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/40 text-[#F59E0B] font-black text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white mb-1">Reinicia la app en tu Smart TV</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                Cierra completamente SmartOne IPTV en el televisor (o pulsa el botón de recarga/refresh en pantalla) y vuelve a abrirla. Las categorías de canales, películas y guía EPG aparecerán sincronizadas en unos segundos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Trial & Activation Pricing -->
+      <section id="precios-activacion" class="mb-16 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          4. Precios de SmartOne IPTV, periodo de prueba y activación
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          SmartOne IPTV ofrece un <strong>periodo de prueba gratuito de 14 días</strong> al instalar la aplicación por primera vez en un televisor. Al caducar, aparece un aviso solicitando la activación de la licencia del reproductor mediante su web oficial:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <div class="flex items-center gap-2 text-[#F59E0B] text-xs font-bold uppercase mb-2">
+              <KeyRound class="w-4 h-4" />
+              <span>Licencia Anual (12 Meses)</span>
+            </div>
+            <div class="text-2xl font-black text-white mb-2">~2,50 € / año</div>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Válida para una única dirección MAC durante 12 meses. Ideal si estás probando la app o planeas cambiar de televisor a corto plazo.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-emerald-500/30">
+            <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase mb-2">
+              <KeyRound class="w-4 h-4" />
+              <span>Licencia Vitalicia (Lifetime)</span>
+            </div>
+            <div class="text-2xl font-black text-white mb-2">~12,99 € (Pago Único)</div>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Pago único vinculado de por vida a la dirección MAC de ese televisor. <strong>Nota:</strong> si la placa del televisor o la dirección MAC cambia, no es transferible entre pantallas distintas.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#161926]/60 border border-amber-500/30 text-xs sm:text-sm text-gray-300">
+          <strong class="text-[#F59E0B]">Consejo práctico en España:</strong> Muchos bancos españoles bloquean micropagos en plataformas internacionales al intentar activar la licencia de la app. En <strong>IPTV España</strong>, nuestros planes de 6 y 12 meses incluyen la <strong>activación de reproductor VIP gratuita</strong> para ahorrarte trámites y costes extra.
+        </div>
+      </section>
+
+      <!-- Section 5: Troubleshooting -->
+      <section id="solucion-errores" class="mb-16 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          5. Cómo solucionar los errores más frecuentes en SmartOne IPTV
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          La mayoría de fallos en SmartOne IPTV no son culpa del televisor, sino de enlaces mal formateados, cachés de red o saturación del servidor de origen. Aquí tienes las soluciones rápidas:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-red-500/20">
+            <div class="flex items-center gap-2 text-red-400 font-bold text-sm mb-2">
+              <AlertTriangle class="w-4 h-4" />
+              <span>Error: "Check Playlist" o "No playlists found"</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Significa que SmartOne no logra descargar la lista desde la URL configurada. Comprueba en el portal web que no haya espacios en blanco al principio o final del enlace, verifica que la línea no haya caducado y asegúrate de no haber confundido una <code>O</code> con un <code>0</code> al teclear tu MAC.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-amber-500/20">
+            <div class="flex items-center gap-2 text-[#F59E0B] font-bold text-sm mb-2">
+              <Wifi class="w-4 h-4" />
+              <span>Cortes continuos o pantalla cargando (Buffering)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Las Smart TV tienen tarjetas Wi-Fi limitadas. Conecta el televisor por cable Ethernet, cambia los DNS en los ajustes de red del TV a <code>1.1.1.1</code> o <code>8.8.8.8</code>, y asegúrate de usar servidores con balanceo CDN real (las listas públicas gratis se congelan siempre en horas pico).
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <div class="flex items-center gap-2 text-white font-bold text-sm mb-2">
+              <Settings class="w-4 h-4 text-blue-400" />
+              <span>Falta la guía de programación (EPG) o sale desfasada</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              En el menú de configuración de SmartOne, ajusta el desplazamiento horario (<em>EPG Time Shift</em>) a <code>+01:00</code> o <code>+02:00</code> según horario de invierno/verano en España y fuerza la recarga de la lista desde el menú principal.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <div class="flex items-center gap-2 text-white font-bold text-sm mb-2">
+              <Tv class="w-4 h-4 text-emerald-400" />
+              <span>Canales 4K sin audio o con retraso en TV antigua</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              Televisores Samsung o LG anteriores a 2019 pueden no decodificar ciertas pistas de audio AC3/EAC3 en canales 4K. Cambia el formato del stream en el reproductor a HLS o selecciona la versión FHD 50fps del canal.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Real Reviews & Comparison -->
+      <section id="opiniones-comparativa" class="mb-16 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          6. Opiniones reales en España y comparativa frente a IBO Player y TiviMate
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-emerald-500/20">
+            <h3 class="text-base font-bold text-emerald-400 mb-3 flex items-center gap-2">
+              <CheckCircle2 class="w-5 h-5" />
+              <span>Puntos Fuertes (Pros)</span>
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
+              <li>• Instalación directa y oficial en Smart TV Samsung y LG sin comprar Firestick.</li>
+              <li>• Interfaz limpia y cambio rápido de canales en modelos modernos.</li>
+              <li>• Carga remota cómoda mediante portal web con dirección MAC.</li>
+              <li>• Soporte integrado de subtítulos, múltiples pistas de audio y favoritos.</li>
+            </ul>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-red-500/20">
+            <h3 class="text-base font-bold text-red-400 mb-3 flex items-center gap-2">
+              <XCircle class="w-5 h-5" />
+              <span>Puntos Débiles (Contras)</span>
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
+              <li>• Muy sensible a listas de baja calidad o con miles de canales sin filtrar (ralentiza el televisor).</li>
+              <li>• No ofrece soporte técnico en vivo ni en español ante fallos de activación.</li>
+              <li>• Sin función multipantalla ni grabación avanzada como TiviMate en Android.</li>
+              <li>• Requiere renovar licencia tras los 14 días de prueba.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="rounded-3xl bg-[#0F111A] border border-white/[0.08] p-6 sm:p-8 overflow-x-auto shadow-xl">
+          <h3 class="text-xl font-bold text-white mb-6">Comparativa de Reproductores: SmartOne vs IBO Player vs TiviMate</h3>
+          <table class="w-full text-left text-xs sm:text-sm text-gray-300 min-w-[550px]">
+            <thead>
+              <tr class="border-b border-white/[0.1] text-gray-400 font-bold uppercase text-[11px]">
+                <th class="py-3 px-4">Característica</th>
+                <th class="py-3 px-4 text-[#F59E0B]">SmartOne IPTV</th>
+                <th class="py-3 px-4">IBO Player</th>
+                <th class="py-3 px-4">TiviMate Pro</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.05]">
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Mejor Dispositivo</td>
+                <td class="py-4 px-4">Smart TV Samsung / LG</td>
+                <td class="py-4 px-4">Smart TV Samsung / LG / Android</td>
+                <td class="py-4 px-4">Fire TV Stick / Android TV</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Prueba Gratuita App</td>
+                <td class="py-4 px-4">14 días</td>
+                <td class="py-4 px-4">7 días</td>
+                <td class="py-4 px-4">Versión base limitada</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Estabilidad con Listas Grandes</td>
+                <td class="py-4 px-4 text-amber-400">Media (mejor listas depuradas)</td>
+                <td class="py-4 px-4 text-emerald-400 font-semibold">Alta (muy optimizada)</td>
+                <td class="py-4 px-4 text-emerald-400 font-semibold">Excelente (la más rápida)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Compatibilidad IPTV España</td>
+                <td class="py-4 px-4 text-emerald-400 font-bold">100% Compatible</td>
+                <td class="py-4 px-4 text-emerald-400 font-bold">100% Compatible</td>
+                <td class="py-4 px-4 text-emerald-400 font-bold">100% Compatible</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Soft Conversion Bridge Banner -->
+      <section id="compatibilidad-prueba" class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#1C0E12] via-[#0F111A] to-[#161926] border border-[#DC2626]/40 mb-16 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-[#F59E0B] block mb-1">Veredicto Rápido</span>
-          <h2 class="text-xl sm:text-2xl font-black text-white mb-2">SmartOne es una buena app, pero necesita servidores estables</h2>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#F59E0B] block mb-1">¿Ya instalaste SmartOne IPTV en tu televisor?</span>
+          <h2 class="text-xl sm:text-2xl font-black text-white mb-2">Prueba nuestra señal 4K con Anti-Freeze 9.8™ durante 24 horas</h2>
           <p class="text-xs sm:text-sm text-gray-300 max-w-xl leading-relaxed">
-            La aplicación de SmartOne IPTV destaca por su interfaz sencilla, pero sufre buffering y caídas si el servidor contratado no dispone de balanceo CDN. Nuestra solución te garantiza 99.9% de uptime y soporte en español 24/7.
+            Configuramos tu lista directamente sobre tu dirección MAC o mediante Xtream Codes en menos de 2 minutos. Sin compromiso, con soporte en español por WhatsApp y activación de reproductor VIP incluida en planes de 6 y 12 meses.
           </p>
         </div>
-        <a
-          href="https://wa.me/213550592200?text=Hola%21+Deseo+probar+la+mejor+alternativa+a+SmartOne+IPTV+durante+24+horas."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#B91C1C] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-all"
-        >
-          <MessageCircle class="w-4 h-4 text-emerald-300" />
-          <span>Probar Alternativa 24h Gratis</span>
-        </a>
-      </div>
-
-      <!-- Comparison Table -->
-      <div class="rounded-3xl bg-[#0F111A] border border-white/[0.08] p-6 sm:p-8 mb-16 overflow-x-auto shadow-xl">
-        <h3 class="text-xl font-bold text-white mb-6">Comparativa: SmartOne Estándar vs IPTV España</h3>
-        
-        <table class="w-full text-left text-xs sm:text-sm text-gray-300 min-w-[500px]">
-          <thead>
-            <tr class="border-b border-white/[0.1] text-gray-400 font-bold uppercase text-[11px]">
-              <th class="py-3 px-4">Característica</th>
-              <th class="py-3 px-4">SmartOne IPTV (Básico)</th>
-              <th class="py-3 px-4 text-[#F59E0B]">IPTV España (Recomendado)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-white/[0.05]">
-            <tr>
-              <td class="py-4 px-4 font-semibold text-white">Calidad de Señal</td>
-              <td class="py-4 px-4 text-gray-400">Full HD variable</td>
-              <td class="py-4 px-4 text-emerald-400 font-bold">4K Ultra HD real a 60 FPS</td>
-            </tr>
-            <tr>
-              <td class="py-4 px-4 font-semibold text-white">Estabilidad en El Clásico</td>
-              <td class="py-4 px-4 text-amber-400">Posibles saturaciones</td>
-              <td class="py-4 px-4 text-emerald-400 font-bold">Tecnología Anti-Freeze 9.8™ (Cero cortes)</td>
-            </tr>
-            <tr>
-              <td class="py-4 px-4 font-semibold text-white">Métodos de Pago en España</td>
-              <td class="py-4 px-4 text-gray-400">Tarjeta extranjera</td>
-              <td class="py-4 px-4 text-[#F59E0B] font-bold">Tarjeta bancaria, PayPal y Criptomonedas</td>
-            </tr>
-            <tr>
-              <td class="py-4 px-4 font-semibold text-white">Soporte al Cliente</td>
-              <td class="py-4 px-4 text-gray-400">Ticket por email (demora 24-48h)</td>
-              <td class="py-4 px-4 text-emerald-400 font-bold">WhatsApp directo 24/7 en español (&lt; 2 min)</td>
-            </tr>
-            <tr>
-              <td class="py-4 px-4 font-semibold text-white">Prueba Gratuita</td>
-              <td class="py-4 px-4 text-gray-400">Limitada</td>
-              <td class="py-4 px-4 text-emerald-400 font-bold">24 horas completas sin compromiso</td>
-            </tr>
-            <tr>
-              <td class="py-4 px-4 font-semibold text-white">Garantía de Devolución</td>
-              <td class="py-4 px-4 text-gray-400">Sin reembolso</td>
-              <td class="py-4 px-4 text-emerald-400 font-bold">Garantía estricta de 24 horas</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a
+            href="https://wa.me/213550592200?text=Hola%21+Ya+tengo+SmartOne+IPTV+instalado+y+deseo+solicitar+una+prueba+gratuita+de+24+horas."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#B91C1C] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-all"
+          >
+            <MessageCircle class="w-4 h-4 text-emerald-300" />
+            <span>Solicitar Prueba 24h Gratis</span>
+          </a>
+          <a
+            href="/compare/iptv-espana-vs-smartone-iptv/"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#0F111A] border border-white/[0.15] hover:border-[#F59E0B] text-white font-bold text-xs uppercase tracking-wider transition-all"
+          >
+            <span>Ver Comparativa</span>
+            <ArrowRight class="w-4 h-4 text-[#F59E0B]" />
+          </a>
+        </div>
+      </section>
 
       <!-- Pricing Plans -->
       <PricingCard />

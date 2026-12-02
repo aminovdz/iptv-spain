@@ -3,9 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import StickyHeader from '../../components/StickyHeader.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
-import ExitPopup from '../../components/ExitPopup.astro';
 import { getCollection } from 'astro:content';
-import { Clock, Calendar, CheckCircle, MessageCircle, BookOpen } from 'lucide-astro';
+import { Clock, Calendar, CheckCircle, MessageCircle, BookOpen, ChevronDown } from 'lucide-astro';
 
 export async function getStaticPaths() {
   const guideEntries = await getCollection('guides');
@@ -39,6 +38,7 @@ const formattedPubDate = entry.data.pubDate.toLocaleDateString('es-ES', {
 <Layout
   title={`${entry.data.title} | IPTV España`}
   description={entry.data.description}
+  image={entry.data.image}
   canonicalURL={`https://iptv-espana.cloud/guides/${entry.slug}/`}
   type="article"
   schemaType="article"
@@ -109,13 +109,15 @@ const formattedPubDate = entry.data.pubDate.toLocaleDateString('es-ES', {
           <span>⚡</span> Resumen Rápido (Puntos Clave)
         </h2>
         <p class="text-gray-300 text-xs sm:text-sm leading-relaxed mb-3">
-          {entry.data.quickSummary || 'Conoce las conclusiones principales y los pasos indispensables para disfrutar de streaming 4K de máxima estabilidad en España.'}
+          {entry.data.quickSummary || 'Conoce las conclusiones principales y los pasos indispensables para disfrutar de streaming estable y configurar tus aplicaciones correctamente en España.'}
         </p>
-        <ul class="text-xs sm:text-sm text-gray-300 space-y-2 list-disc list-inside">
-          <li>Máxima calidad visual en 4K Ultra HD gracias a la tecnología Anti-Freeze 9.8™.</li>
-          <li>Configuración asistida en 2 minutos para Smart TV, Firestick y Android Box.</li>
-          <li>Soporte técnico 24/7 en español y activación inmediata vía WhatsApp con pago 100% seguro.</li>
-        </ul>
+        {entry.data.keyPoints && entry.data.keyPoints.length > 0 && (
+          <ul class="text-xs sm:text-sm text-gray-300 space-y-2 list-disc list-inside">
+            {entry.data.keyPoints.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <!-- Table of Contents -->
@@ -153,6 +155,28 @@ const formattedPubDate = entry.data.pubDate.toLocaleDateString('es-ES', {
         prose-td:p-3 prose-td:border prose-td:border-white/[0.06] prose-td:text-gray-300">
         <Content />
       </div>
+
+      <!-- Visible FAQ Section matching FAQPage JSON-LD -->
+      {faqs.length > 0 && (
+        <section id="preguntas-frecuentes" class="mt-14 pt-10 border-t border-white/[0.08]" aria-labelledby="guide-faq-title">
+          <h2 id="guide-faq-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-6">
+            Preguntas Frecuentes
+          </h2>
+          <div class="space-y-4">
+            {faqs.map((faq) => (
+              <details class="group rounded-2xl bg-[#0F111A] border border-white/[0.08] p-5 transition-all open:border-[#DC2626]/40">
+                <summary class="flex items-center justify-between cursor-pointer list-none text-sm sm:text-base font-bold text-white group-hover:text-[#F59E0B] transition-colors">
+                  <span class="pr-4">{faq.question}</span>
+                  <ChevronDown class="w-4 h-4 text-[#DC2626] shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <div class="pt-3 mt-3 border-t border-white/[0.06] text-gray-300 text-xs sm:text-sm leading-relaxed">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
 
       <!-- Mid/Bottom Article High-Converting Banner -->
       <div class="my-14 p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-[#1C0E12] via-[#0F111A] to-[#161926] border border-[#DC2626]/40 text-center relative overflow-hidden shadow-2xl">
@@ -197,5 +221,4 @@ const formattedPubDate = entry.data.pubDate.toLocaleDateString('es-ES', {
 
   <Footer />
   <FloatingWhatsApp />
-  <ExitPopup />
 </Layout>

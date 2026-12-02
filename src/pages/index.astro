@@ -9,7 +9,6 @@ import ProcessSteps from '../components/ProcessSteps.astro';
 import SupportedDevices from '../components/SupportedDevices.astro';
 import UserReviewsSection from '../components/UserReviewsSection.astro';
 import ReferralBanner from '../components/ReferralBanner.astro';
-import CitiesList from '../components/CitiesList.astro';
 import FAQSection, { defaultFaqs } from '../components/FAQSection.astro';
 import ContactForm from '../components/ContactForm.astro';
 import CTASection from '../components/CTASection.astro';
@@ -17,7 +16,6 @@ import Footer from '../components/Footer.astro';
 import ExitPopup from '../components/ExitPopup.astro';
 import GroupsPopup from '../components/GroupsPopup.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
-import SocialPopup from '../components/SocialPopup.astro';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -60,10 +58,7 @@ const currentYear = new Date().getFullYear();
     <!-- 9. ReferralBanner (Earn free months) -->
     <ReferralBanner />
 
-    <!-- 10. CitiesList (Internal linking to local city pages) -->
-    <CitiesList />
-
-    <!-- 11. FAQSection (Structured accordion matching FAQPage schema) -->
+    <!-- 10. FAQSection (Structured accordion matching FAQPage schema) -->
     <FAQSection />
 
     <!-- 12. ContactForm (Direct WhatsApp, Telegram and email contact) -->
@@ -77,5 +72,4 @@ const currentYear = new Date().getFullYear();
   <ExitPopup />
   <GroupsPopup />
   <FloatingWhatsApp />
-  <SocialPopup />
 </Layout>

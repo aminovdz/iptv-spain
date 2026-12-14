@@ -24,7 +24,16 @@ const guidesCollection = defineCollection({
     faqs: z.array(z.object({
       question: z.string(),
       answer: z.string()
-    })).optional()
+    })).optional(),
+    video: z.object({
+      name: z.string(),
+      description: z.string(),
+      thumbnailUrl: z.string(),
+      uploadDate: z.string(),
+      contentUrl: z.string().optional(),
+      embedUrl: z.string().optional(),
+      duration: z.string().optional()
+    }).optional()
   })
 });
 

@@ -1,6 +1,6 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import ServerSchema from '../components/seo/ServerSchema.astro';
+import ServerSchema, { type VideoSchemaData } from '../components/seo/ServerSchema.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -19,6 +19,8 @@ interface Props {
   noindex?: boolean;
   lang?: string;
   canonicalURL?: URL | string;
+  alternates?: Array<{ hreflang: string; href: string }>;
+  video?: VideoSchemaData;
 }
 
 const currentYear = new Date().getFullYear();
@@ -39,6 +41,8 @@ const {
   noindex = false,
   lang = "es-ES",
   canonicalURL,
+  alternates,
+  video,
 } = Astro.props;
 ---
 
@@ -55,6 +59,8 @@ const {
       publishedTime={publishedTime}
       modifiedTime={modifiedTime}
       noindex={noindex}
+      lang={lang}
+      alternates={alternates}
     />
 
     <!-- 100% Server-Side Injected JSON-LD Schema (Zero Client JS) -->
@@ -70,6 +76,8 @@ const {
         authorName={authorName}
         faqs={faqs}
         cityName={cityName}
+        lang={lang}
+        video={video}
       />
     )}
 

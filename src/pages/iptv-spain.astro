@@ -1,0 +1,369 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import {
+  MessageCircle,
+  CheckCircle2,
+  Tv,
+  Wifi,
+  ShieldCheck,
+  BookOpen,
+  ChevronDown,
+  Globe,
+  Zap,
+  ArrowRight
+} from 'lucide-astro';
+
+const currentYear = new Date().getFullYear();
+
+const enFaqs = [
+  {
+    question: "How does an IPTV subscription work in Spain?",
+    answer: "An IPTV subscription in Spain delivers live TV and on-demand streams over your Spanish fiber (FTTH) or 5G internet connection using standard M3U or Xtream Codes credentials. You simply load those credentials into a compatible player app on your Smart TV, Amazon Fire TV Stick, Apple TV, or smartphone—no satellite dish or long-term telecom contract required."
+  },
+  {
+    question: "What internet speed do I need for 4K IPTV in Spain?",
+    answer: "Most Spanish fiber lines (300 Mbps to 1 Gbps) easily exceed the requirement. A smooth 1080p 60 FPS stream needs 15–20 Mbps, while 4K UHD HEVC streaming requires 25–35 Mbps of stable bandwidth. Using Ethernet or 5 GHz Wi-Fi with public DNS (1.1.1.1) prevents buffering."
+  },
+  {
+    question: "Which IPTV apps work best on Smart TVs and Firestick in Spain?",
+    answer: "For Samsung (Tizen) and LG (webOS) Smart TVs, SmartOne IPTV and IBO Player are the easiest native options. For Amazon Fire TV Stick, Nvidia Shield, and Android TV, TiviMate IPTV Player and IPTV Smarters Pro provide the fastest zapping and EPG guide experience."
+  },
+  {
+    question: "How can I subscribe to IPTV in Spain without a contract or auto-renewal?",
+    answer: "You can test the service free for 24 hours via WhatsApp first, then pick a fixed-term plan (1 month €8, 3 months €20, 6 months €30, or 12 months €55) paid securely via Card, PayPal, or Crypto. There are no recurring billing traps or cancellation penalties."
+  },
+  {
+    question: "Do expats in Spain need a VPN for IPTV?",
+    answer: "A VPN is optional. Switching your router or Smart TV DNS to Cloudflare (1.1.1.1) or Google (8.8.8.8) solves most routing delays on Spanish ISPs, though our servers remain 100% compatible with WireGuard and OpenVPN if you prefer extra privacy."
+  },
+  {
+    question: "Do you offer English customer support for setup?",
+    answer: "Yes. Our technical support team assists in both English and Spanish 24/7 via WhatsApp and email, helping you configure your Firestick, Samsung/LG TV, or Apple TV in under 2 minutes."
+  }
+];
+
+const whatsappEnUrl = "https://wa.me/213550592200?text=Hello%21+I+would+like+a+free+24-hour+IPTV+Spain+trial+and+setup+assistance+in+English.";
+---
+
+<Layout
+  title={`IPTV Spain ${currentYear} — 4K IPTV Subscription Guide for Expats & Residents`}
+  description="Complete English guide to IPTV in Spain: how to subscribe to IPTV safely, best Smart TV & Firestick apps, Spanish fiber DNS tips, no-contract 4K plans, and 24h free trial."
+  keywords="iptv spain, spain iptv, iptv subscription, subscribe iptv, best iptv spain, iptv for expats in spain, 4k iptv spain"
+  canonicalURL="https://iptv-espana.cloud/iptv-spain/"
+  schemaType="page"
+  lang="en"
+  faqs={enFaqs}
+  alternates={[
+    { hreflang: 'es-ES', href: 'https://iptv-espana.cloud/' },
+    { hreflang: 'es', href: 'https://iptv-espana.cloud/' },
+    { hreflang: 'en', href: 'https://iptv-espana.cloud/iptv-spain/' },
+    { hreflang: 'x-default', href: 'https://iptv-espana.cloud/' }
+  ]}
+>
+  <StickyHeader currentPath="/iptv-spain/" />
+
+  <main class="flex-1 py-14 sm:py-20 bg-[#08090D]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Breadcrumb & Language Switch -->
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400 mb-6">
+        <nav class="flex items-center gap-2" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-[#F59E0B] font-semibold">IPTV Spain (English Guide)</span>
+        </nav>
+        <a href="/" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.1] text-gray-200 hover:border-[#F59E0B] transition-colors">
+          <Globe class="w-3.5 h-3.5 text-[#F59E0B]" />
+          <span>Ver en Español</span>
+        </a>
+      </div>
+
+      <!-- Page Header -->
+      <header class="mb-10 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <Globe class="w-3.5 h-3.5" />
+          <span>English Guide for Spain & Expats {currentYear}</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+          IPTV Spain {currentYear}: <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#F59E0B] to-[#DC2626]">Complete 4K IPTV Subscription & Setup Guide</span>
+        </h1>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+          Living in Madrid, Barcelona, Valencia, or along the Costa del Sol and looking for a reliable <strong>IPTV subscription in Spain</strong>? Learn how IPTV works over Spanish fiber, which apps run best on Smart TVs and Firestick, how to avoid ISP buffering, and how to subscribe without annual telecom contracts.
+        </p>
+      </header>
+
+      <!-- AI Overview / Featured Snippet Direct Answer Box -->
+      <section class="bg-[#0F111A] border-l-4 border-[#DC2626] p-6 sm:p-8 rounded-r-2xl mb-10 shadow-xl" aria-labelledby="en-snippet">
+        <h2 id="en-snippet" class="text-base sm:text-lg font-black text-white mb-2">
+          Quick Answer: What is the best way to set up IPTV in Spain?
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
+          To get smooth <strong>4K IPTV in Spain</strong>, pair a dedicated media player (<strong>TiviMate</strong> on Fire TV Stick/Android TV, or <strong>SmartOne / IBO Player</strong> on Samsung and LG Smart TVs) with a CDN-balanced private IPTV subscription via <strong>Xtream Codes API</strong>, Ethernet or 5 GHz Wi-Fi, and public DNS (<code>1.1.1.1</code>).
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-gray-200">
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>4K UHD & 60 FPS HEVC streams</span>
+          </div>
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>English & Spanish 24/7 WhatsApp support</span>
+          </div>
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>No contract · 24h free test available</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table of Contents -->
+      <nav class="bg-[#0F111A]/60 border border-white/[0.08] rounded-2xl p-6 mb-12" aria-label="Table of contents">
+        <div class="font-bold text-white text-xs sm:text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+          <BookOpen class="w-4 h-4 text-[#F59E0B]" />
+          <span>In This Guide</span>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-gray-300">
+          <li><a href="#how-iptv-spain-works" class="hover:text-[#F59E0B] transition-colors">1. How IPTV works over Spanish fiber networks</a></li>
+          <li><a href="#best-iptv-apps-spain" class="hover:text-[#F59E0B] transition-colors">2. Best IPTV apps for Smart TV, Firestick & Apple TV</a></li>
+          <li><a href="#how-to-subscribe-iptv" class="hover:text-[#F59E0B] transition-colors">3. How to subscribe to IPTV safely (4 steps)</a></li>
+          <li><a href="#spanish-isp-dns" class="hover:text-[#F59E0B] transition-colors">4. Fixing buffering & DNS on Spanish ISPs</a></li>
+          <li><a href="#plans-pricing" class="hover:text-[#F59E0B] transition-colors">5. Transparent IPTV Spain subscription plans</a></li>
+          <li><a href="#faq-en" class="hover:text-[#F59E0B] transition-colors">6. Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <!-- Section 1 -->
+      <section id="how-iptv-spain-works" class="mb-14 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          1. How does IPTV work in Spain?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-4">
+          <strong>IPTV (Internet Protocol Television)</strong> delivers live channels, EPG program guides, catch-up replay, and on-demand libraries directly over your internet connection rather than rooftop satellite dishes. Because Spain has one of Europe's widest fiber-optic (FTTH) footprints, residents and international expats can stream crisp 4K video at 50/60 FPS on any existing television or streaming stick.
+        </p>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+          Every setup has two separate parts: the <strong>media player app</strong> installed on your screen (empty by default) and the <strong>IPTV subscription credentials</strong> (Xtream Codes API or M3U link) that supply the live stream feed and EPG data.
+        </p>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="best-iptv-apps-spain" class="mb-14 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          2. Which IPTV apps work best in Spain?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          Choosing the right player for your hardware prevents app crashes and slow channel switching. Here are the top verified apps used across Spain:
+        </p>
+
+        <div class="rounded-3xl bg-[#0F111A] border border-white/[0.08] p-6 sm:p-8 overflow-x-auto shadow-xl">
+          <table class="w-full text-left text-xs sm:text-sm text-gray-300 min-w-[560px]">
+            <thead>
+              <tr class="border-b border-white/[0.1] text-gray-400 font-bold uppercase text-[11px]">
+                <th class="py-3 px-4">Device</th>
+                <th class="py-3 px-4 text-[#F59E0B]">Recommended App</th>
+                <th class="py-3 px-4">Login Method</th>
+                <th class="py-3 px-4">Why Expats Choose It</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.05]">
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Amazon Fire TV Stick / Android TV</td>
+                <td class="py-4 px-4"><a href="/guides/tivimate-iptv-player-guia/" class="text-[#F59E0B] hover:underline font-bold">TiviMate Player</a></td>
+                <td class="py-4 px-4 text-emerald-400">Xtream Codes API</td>
+                <td class="py-4 px-4">Cable-box EPG, multi-view, fast 60 FPS hardware decoding</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Samsung (Tizen) & LG (webOS)</td>
+                <td class="py-4 px-4"><a href="/smartone-iptv/" class="text-[#F59E0B] hover:underline font-bold">SmartOne</a> / <a href="/guides/ibo-player-espana/" class="text-[#F59E0B] hover:underline font-bold">IBO Player</a></td>
+                <td class="py-4 px-4">MAC / Device ID</td>
+                <td class="py-4 px-4">Installs directly from the official TV store—no extra box needed</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Apple TV 4K, iPhone & iPad</td>
+                <td class="py-4 px-4"><a href="/guides/iptv-smarters-pro-configurar/" class="text-[#F59E0B] hover:underline font-bold">Smarters Player Lite</a> / IPTVX</td>
+                <td class="py-4 px-4 text-emerald-400">Xtream Codes API</td>
+                <td class="py-4 px-4">Clean App Store download with smooth HDR/Dolby support</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Android Mobile / Light TV Box</td>
+                <td class="py-4 px-4"><a href="/extra-iptv/" class="text-[#F59E0B] hover:underline font-bold">Extra IPTV</a> / Televizo</td>
+                <td class="py-4 px-4">M3U / Xtream</td>
+                <td class="py-4 px-4">Low RAM footprint for budget Android sticks and travel tablets</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="how-to-subscribe-iptv" class="mb-14 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          3. How to subscribe to IPTV in Spain step by step
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          Before paying for a full year, always test stream stability on your own router and television during evening peak hours:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <span class="text-xs font-black text-[#F59E0B] uppercase tracking-wider">Step 1</span>
+            <h3 class="text-base font-bold text-white mt-1 mb-2">Install a verified player app</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Download TiviMate, IPTV Smarters, SmartOne, or IBO Player directly from your device's official store.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <span class="text-xs font-black text-[#F59E0B] uppercase tracking-wider">Step 2</span>
+            <h3 class="text-base font-bold text-white mt-1 mb-2">Request a free 24-hour test</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Message our English/Spanish WhatsApp desk to receive temporary Xtream Codes or M3U credentials—no card required.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <span class="text-xs font-black text-[#F59E0B] uppercase tracking-wider">Step 3</span>
+            <h3 class="text-base font-bold text-white mt-1 mb-2">Verify 4K & live sports stability</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Check zapping speed, English & Spanish audio tracks, EPG accuracy, and 60 FPS playback on your main TV.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <span class="text-xs font-black text-[#F59E0B] uppercase tracking-wider">Step 4</span>
+            <h3 class="text-base font-bold text-white mt-1 mb-2">Activate your no-contract plan</h3>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Choose 1, 3, 6, or 12 months via secure Card, PayPal, or Crypto payment. Instant activation in under 2 minutes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="spanish-isp-dns" class="mb-14 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          4. Avoiding buffering on Spanish fiber ISPs (DNS & Wi-Fi tips)
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          Spanish telecom providers (Movistar, MasOrange, Vodafone, Digi) offer high fiber speeds, yet default ISP routers often introduce DNS caching delays during weekend peak traffic. Three quick tweaks eliminate almost all local playback hiccups:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <Wifi class="w-5 h-5 text-emerald-400 mb-2" />
+            <h3 class="text-sm font-bold text-white mb-1">Switch to Public DNS</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">Set Cloudflare (<code>1.1.1.1</code>) or Google (<code>8.8.8.8</code>) on your Smart TV or Firestick. See our <a href="/guides/cambiar-dns-smart-tv-router-iptv/" class="text-[#F59E0B] hover:underline">DNS tutorial</a>.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <Zap class="w-5 h-5 text-[#F59E0B] mb-2" />
+            <h3 class="text-sm font-bold text-white mb-1">Use Ethernet or 5 GHz Wi-Fi</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">Avoid crowded 2.4 GHz apartment Wi-Fi channels. Wired Ethernet Cat6 delivers steady 35+ Mbps for 4K HEVC streams.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <ShieldCheck class="w-5 h-5 text-blue-400 mb-2" />
+            <h3 class="text-sm font-bold text-white mb-1">Hardware Decoding (HW)</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">Keep Hardware video decoding enabled in TiviMate or Smarters with a 2–3 second buffer for instant zapping.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Pricing -->
+      <section id="plans-pricing" class="mb-16 scroll-mt-28">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#F59E0B] block mb-2">Transparent EUR Pricing · Zero Auto-Renewal</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">
+            5. IPTV Spain Subscription Plans
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-400">
+            All plans include 4K/FHD 60 FPS streams, Anti-Freeze 9.8™ CDN routing, EPG guide, 24/7 English & Spanish support, and a 24-hour satisfaction guarantee.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+          <div class="p-6 rounded-2xl bg-gradient-to-b from-[#1C0E12] to-[#0F111A] border-2 border-[#DC2626] flex flex-col justify-between relative shadow-[0_0_25px_rgba(220,38,38,0.25)]">
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold uppercase tracking-wider">Best Value</span>
+            <div>
+              <span class="text-xs font-bold text-emerald-400 block mb-1">12 Months + VIP Player</span>
+              <div class="text-3xl font-black text-white mb-1">55 €</div>
+              <p class="text-xs text-gray-400 mb-4">~4.58 € / month · Free VIP player activation included</p>
+            </div>
+            <a href="https://wa.me/213550592200?text=Hello%21+I+want+the+12-Month+IPTV+Spain+plan+%2855+EUR%29+with+VIP+player." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 text-center rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider transition-colors">
+              Choose 12 Months
+            </a>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08] flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-[#F59E0B] block mb-1">6 Months + VIP Player</span>
+              <div class="text-3xl font-black text-white mb-1">30 €</div>
+              <p class="text-xs text-gray-400 mb-4">~5.00 € / month · Free VIP player activation included</p>
+            </div>
+            <a href="https://wa.me/213550592200?text=Hello%21+I+want+the+6-Month+IPTV+Spain+plan+%2830+EUR%29." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 text-center rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-white text-xs font-bold uppercase tracking-wider transition-colors">
+              Choose 6 Months
+            </a>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08] flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-gray-300 block mb-1">3 Months</span>
+              <div class="text-3xl font-black text-white mb-1">20 €</div>
+              <p class="text-xs text-gray-400 mb-4">~6.67 € / month · Flexible quarterly access</p>
+            </div>
+            <a href="https://wa.me/213550592200?text=Hello%21+I+want+the+3-Month+IPTV+Spain+plan+%2820+EUR%29." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 text-center rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-white text-xs font-bold uppercase tracking-wider transition-colors">
+              Choose 3 Months
+            </a>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-white/[0.08] flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-gray-300 block mb-1">1 Month</span>
+              <div class="text-3xl font-black text-white mb-1">8 €</div>
+              <p class="text-xs text-gray-400 mb-4">One-time payment · Zero commitment</p>
+            </div>
+            <a href="https://wa.me/213550592200?text=Hello%21+I+want+the+1-Month+IPTV+Spain+plan+%288+EUR%29." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 text-center rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-white text-xs font-bold uppercase tracking-wider transition-colors">
+              Choose 1 Month
+            </a>
+          </div>
+        </div>
+
+        <!-- English Free Trial CTA -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#1C0E12] via-[#0F111A] to-[#161926] border border-[#DC2626]/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 block mb-1">No Credit Card Needed</span>
+            <h3 class="text-xl sm:text-2xl font-black text-white mb-2">Try IPTV Spain Free for 24 Hours</h3>
+            <p class="text-xs sm:text-sm text-gray-300 max-w-xl leading-relaxed">
+              Test stream quality on your Smart TV, Firestick, or Apple TV right now. Our English-speaking support team activates your trial in under 2 minutes on WhatsApp.
+            </p>
+          </div>
+          <a
+            href={whatsappEnUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#B91C1C] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-all"
+          >
+            <MessageCircle class="w-4 h-4 text-emerald-300" />
+            <span>Start 24h Free Trial</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Visible English FAQ Accordion matching FAQPage JSON-LD -->
+      <section id="faq-en" class="mb-10 scroll-mt-28" aria-labelledby="faq-en-title">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 id="faq-en-title" class="text-2xl sm:text-3xl font-black text-white mb-2">
+            Frequently Asked Questions — IPTV Spain
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-400">Clear answers for residents and expats setting up IPTV in Spain.</p>
+        </div>
+
+        <div class="space-y-4">
+          {enFaqs.map((faq) => (
+            <details class="group rounded-2xl bg-[#0F111A] border border-white/[0.08] p-5 transition-all open:border-[#DC2626]/40">
+              <summary class="flex items-center justify-between cursor-pointer list-none text-sm sm:text-base font-bold text-white group-hover:text-[#F59E0B] transition-colors">
+                <span class="pr-4">{faq.question}</span>
+                <ChevronDown class="w-4 h-4 text-[#DC2626] shrink-0 transition-transform group-open:rotate-180" />
+              </summary>
+              <div class="pt-3 mt-3 border-t border-white/[0.06] text-gray-300 text-xs sm:text-sm leading-relaxed">
+                {faq.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

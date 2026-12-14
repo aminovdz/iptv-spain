@@ -26,6 +26,12 @@ const currentYear = new Date().getFullYear();
   canonicalURL="https://iptv-espana.cloud/"
   schemaType="home"
   faqs={defaultFaqs}
+  alternates={[
+    { hreflang: 'es-ES', href: 'https://iptv-espana.cloud/' },
+    { hreflang: 'es', href: 'https://iptv-espana.cloud/' },
+    { hreflang: 'en', href: 'https://iptv-espana.cloud/iptv-spain/' },
+    { hreflang: 'x-default', href: 'https://iptv-espana.cloud/' }
+  ]}
 >
   <!-- 1. StickyHeader with Live Status & WhatsApp CTA -->
   <StickyHeader currentPath="/" />

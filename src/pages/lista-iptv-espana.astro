@@ -7,61 +7,119 @@ import UserReviewsSection from '../components/UserReviewsSection.astro';
 import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
-import { ShieldAlert, AlertTriangle, CheckCircle2, MessageCircle, Zap, Star, ArrowRight } from 'lucide-astro';
+import {
+  ShieldAlert,
+  AlertTriangle,
+  CheckCircle2,
+  MessageCircle,
+  Zap,
+  BookOpen,
+  Layers
+} from 'lucide-astro';
 
 const currentYear = new Date().getFullYear();
 
 const listaFaqs = [
   {
-    question: "¿Qué es exactamente una lista IPTV M3U?",
-    answer: "Un archivo o enlace M3U es un formato de texto que contiene las direcciones URL de las transmisiones de vídeo. Permite a los reproductores multimedia como TiviMate o IPTV Smarters indexar canales de televisión y emitirlos por streaming."
+    question: "¿Qué es exactamente una lista IPTV M3U en 2026?",
+    answer: "Una lista IPTV M3U o M3U8 es un archivo de texto plano (o enlace remoto) que contiene las direcciones de transmisión de canales de televisión y vídeo bajo demanda. Aplicaciones reproductoras como TiviMate, SmartOne IPTV, IBO Player o VLC leen ese enlace para organizar categorías, logotipos y guía de programación EPG."
   },
   {
-    question: "¿Por qué las listas IPTV gratis dejan de funcionar a las pocas horas?",
-    answer: "Las listas públicas compartidas en foros o redes sociales son utilizadas simultáneamente por miles de usuarios. Al no contar con ancho de banda dedicado ni servidores balanceados, el servidor colapsa de inmediato o el creador del enlace lo bloquea por sobrecarga."
+    question: "¿Qué diferencia hay entre una lista IPTV 2026 gratuita pública y una lista TDT legal?",
+    answer: "Las listas legales de TDT abierta (como TDTChannels) recopilan únicamente emisiones oficiales gratuitas de cadenas españolas en abierto y funcionan bien sin antena. En cambio, las listas públicas no oficiales compartidas en foros o Telegram se saturan en minutos y suelen contener enlaces caídos o publicidad maliciosa."
   },
   {
-    question: "¿Qué riesgos entrañan las listas gratuitas encontradas en internet?",
-    answer: "Muchos sitios que ofrecen listas gratuitas contienen publicidad maliciosa, scripts invasivos o malware que comprometen la seguridad de tu Smart TV o red doméstica. Un servicio privado con servidores cifrados garantiza total seguridad y privacidad."
+    question: "¿Es mejor usar enlace M3U o credenciales Xtream Codes en 2026?",
+    answer: "Para televisores Smart TV y Fire TV Stick, las credenciales Xtream Codes API (URL, usuario y contraseña) son más recomendables en 2026 que un archivo M3U gigante: cargan más rápido, separan automáticamente TV en directo de VOD y sincronizan la guía EPG sin agotar la memoria del televisor."
   },
   {
-    question: "¿Cómo puedo probar una lista IPTV premium de alta velocidad gratis?",
-    answer: "Te proporcionamos un enlace M3U y credenciales Xtream Codes privadas para que disfrutes de una prueba de 24 horas sin ningún coste ni necesidad de introducir tarjeta bancaria."
+    question: "¿Qué hago si mi lista IPTV 2026 muestra error 'Check Playlist' o se congela?",
+    answer: "Comprueba que la URL no tenga espacios al principio ni al final, verifica que tu enlace no haya caducado y cambia los DNS de tu Smart TV o router a Cloudflare (1.1.1.1) o Google (8.8.8.8) para eliminar retrasos de enrutamiento."
+  },
+  {
+    question: "¿Cómo puedo probar una lista IPTV privada en 4K antes de suscribirme?",
+    answer: "Te enviamos un acceso de prueba gratuito durante 24 horas en formato M3U y Xtream Codes vía WhatsApp, sin introducir tarjeta bancaria, para que verifiques la calidad 4K y la estabilidad en tu propio dispositivo."
   }
 ];
 ---
 
 <Layout
-  title={`Lista IPTV España 2026 — Listas M3U Actualizadas Sin Cortes`}
-  description="¿Cansado de listas IPTV gratuitas que fallan a los 5 minutos? Descubre por qué las listas públicas no funcionan y obtén tu lista premium con 24h de prueba gratis."
+  title={`Lista IPTV ${currentYear} España — Listas M3U Actualizadas, Formatos y Guía Sin Cortes`}
+  description="Guía completa de Lista IPTV 2026 en España: diferencias entre listas M3U gratis, TDT legal y servidores privados Xtream Codes, cómo cargarlas en Smart TV y prueba 24h."
+  keywords="lista iptv 2026, lista iptv españa, lista m3u españa 2026, listas iptv actualizadas, lista iptv m3u, xtream codes españa"
   canonicalURL="https://iptv-espana.cloud/lista-iptv-espana/"
-  schemaType="product"
+  schemaType="page"
   faqs={listaFaqs}
 >
   <StickyHeader currentPath="/lista-iptv-espana/" />
 
-  <main class="flex-1 py-16 sm:py-24 bg-[#08090D]">
+  <main class="flex-1 py-14 sm:py-20 bg-[#08090D]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Miga de pan">
+        <a href="/" class="hover:text-white transition-colors">Inicio</a>
+        <span>/</span>
+        <span class="text-[#F59E0B] font-semibold">Lista IPTV {currentYear} España</span>
+      </nav>
+
       <!-- Page Header -->
-      <div class="mb-12 text-center max-w-3xl mx-auto">
+      <div class="mb-10 text-center max-w-3xl mx-auto">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-wider mb-4">
-          <span>Guía Especializada de Formatos M3U</span>
+          <span>Guía Actualizada de Formatos M3U & Xtream {currentYear}</span>
         </div>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-4">
-          Lista IPTV España {currentYear}: <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#F59E0B] to-[#DC2626]">Por Qué las Listas Gratis Fallan</span>
+          Lista IPTV {currentYear} España: <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#F59E0B] to-[#DC2626]">Guía de Listas M3U, TDT y Estabilidad 4K</span>
         </h1>
-        <p class="text-sm sm:text-base text-gray-400 leading-relaxed">
-          Si has buscado "lista IPTV m3u gratis para España", seguro conoces la frustración de sufrir pantallas en negro a mitad de un partido. Te explicamos las causas y te damos la solución definitiva.
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+          Si buscas una <strong>lista IPTV {currentYear}</strong> actualizada para Smart TV, Fire TV Stick o Android, aquí te explicamos qué tipos de listas existen en España, por qué las listas públicas de foros fallan a los pocos minutos y cómo cargar un enlace M3U o Xtream estable sin cortes.
         </p>
       </div>
 
+      <!-- AI Overview / Featured Snippet Direct Answer Box -->
+      <section class="bg-[#0F111A] border-l-4 border-[#DC2626] p-6 sm:p-8 rounded-r-2xl mb-10 shadow-xl" aria-labelledby="lista-snippet">
+        <h2 id="lista-snippet" class="text-base sm:text-lg font-black text-white mb-2">
+          ¿Cuál es la mejor lista IPTV en {currentYear} para España?
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
+          En <strong>{currentYear}</strong> existen dos opciones fiables según tu necesidad: si solo quieres televisión pública nacional y autonómica gratuita sin cable de antena, utiliza una <a href="/guides/lista-tdt-espana-m3u-legal/" class="text-[#F59E0B] font-semibold hover:underline">lista TDT M3U legal abierta</a>; si buscas estabilidad 4K a 60 FPS, guía EPG y soporte continuo sin saturaciones, necesitas una <strong>lista privada con acceso Xtream Codes API y balanceo CDN</strong>.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-gray-200">
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Compatible con M3U8 y Xtream API</span>
+          </div>
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Guía EPG sincronizada (CET/CEST)</span>
+          </div>
+          <div class="flex items-center gap-2 bg-black/40 p-3 rounded-xl border border-white/[0.06]">
+            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Prueba privada de 24h sin tarjeta</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table of Contents -->
+      <nav class="bg-[#0F111A]/60 border border-white/[0.08] rounded-2xl p-6 mb-12" aria-label="Índice de Lista IPTV 2026">
+        <div class="font-bold text-white text-xs sm:text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+          <BookOpen class="w-4 h-4 text-[#F59E0B]" />
+          <span>Índice de Contenidos</span>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-gray-300">
+          <li><a href="#tipos-listas-2026" class="hover:text-[#F59E0B] transition-colors">1. Tipos de listas IPTV en {currentYear} (Comparativa)</a></li>
+          <li><a href="#por-que-fallan-gratis" class="hover:text-[#F59E0B] transition-colors">2. Por qué las listas M3U gratis de foros se cortan</a></li>
+          <li><a href="#como-cargar-lista-2026" class="hover:text-[#F59E0B] transition-colors">3. Cómo cargar tu lista M3U o Xtream en cada dispositivo</a></li>
+          <li><a href="#faq" class="hover:text-[#F59E0B] transition-colors">4. Preguntas frecuentes sobre listas IPTV</a></li>
+        </ul>
+      </nav>
+
       <!-- Cinematic Feature Banner -->
       <div class="mb-12 rounded-3xl overflow-hidden border border-white/[0.1] shadow-2xl relative aspect-[21/9] sm:aspect-[16/7] bg-neutral-900 group">
-        <img 
-          src="/images/lista-iptv-multidispositivo.webp" 
-          alt="Compatibilidad de lista IPTV España M3U en Smart TV, Fire TV Stick, ordenador y smartphone" 
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+        <img
+          src="/images/lista-iptv-multidispositivo.webp"
+          alt="Compatibilidad de lista IPTV 2026 España M3U en Smart TV, Fire TV Stick, ordenador y smartphone"
+          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           loading="eager"
           width="1200"
           height="525"
@@ -69,43 +127,128 @@ const listaFaqs = [
         <div class="absolute inset-0 bg-gradient-to-t from-[#08090D] via-transparent to-black/30"></div>
         <div class="absolute bottom-4 left-6 sm:bottom-6 sm:left-8">
           <span class="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-[11px] font-bold text-[#F59E0B] border border-white/10 uppercase tracking-wider">
-            Ecosistema Multidispositivo M3U & Xtream
+            Ecosistema Multidispositivo M3U & Xtream {currentYear}
           </span>
         </div>
       </div>
 
-      <!-- Educational Breakdown: Why Free Lists Fail -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-        <div class="p-6 rounded-2xl bg-[#0F111A] border border-red-500/20 shadow-lg">
-          <div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center mb-4">
-            <AlertTriangle class="w-5 h-5" />
-          </div>
-          <h3 class="text-base font-bold text-white mb-2">Saturación Inmediata</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">
-            Una lista pública compartida en internet pasa a tener 5.000 usuarios concurrentes en minutos. Sin tecnología CDN, el servidor se bloquea y los cortes son continuos.
-          </p>
-        </div>
+      <!-- Section 1: Comparison Table of List Types -->
+      <section id="tipos-listas-2026" class="mb-14 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          1. ¿Qué tipos de listas IPTV existen en {currentYear}?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          Antes de pegar cualquier enlace M3U en tu televisor, conviene distinguir entre los tres grandes tipos de listas que circulan en España:
+        </p>
 
-        <div class="p-6 rounded-2xl bg-[#0F111A] border border-amber-500/20 shadow-lg">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
-            <ShieldAlert class="w-5 h-5" />
-          </div>
-          <h3 class="text-base font-bold text-white mb-2">Caducidad en 24 Horas</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">
-            Las fuentes gratuitas cambian de dirección IP o son dadas de baja casi a diario. Tienes que pasarte horas buscando listas nuevas en foros en lugar de disfrutar de la tele.
-          </p>
+        <div class="rounded-3xl bg-[#0F111A] border border-white/[0.08] p-6 sm:p-8 overflow-x-auto shadow-xl">
+          <table class="w-full text-left text-xs sm:text-sm text-gray-300 min-w-[560px]">
+            <thead>
+              <tr class="border-b border-white/[0.1] text-gray-400 font-bold uppercase text-[11px]">
+                <th class="py-3 px-4">Tipo de Lista ({currentYear})</th>
+                <th class="py-3 px-4">Estabilidad</th>
+                <th class="py-3 px-4">Contenido</th>
+                <th class="py-3 px-4">Uso Recomendado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.05]">
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">
+                  <a href="/guides/lista-tdt-espana-m3u-legal/" class="text-[#F59E0B] hover:underline">Lista TDT España Abierta</a>
+                </td>
+                <td class="py-4 px-4 text-emerald-400">Alta (streams oficiales)</td>
+                <td class="py-4 px-4">Canales TDT gratuitos en abierto y radio</td>
+                <td class="py-4 px-4">Ver la TDT legal sin cable de antena</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Listas M3U Públicas de Foros</td>
+                <td class="py-4 px-4 text-red-400 font-semibold">Muy baja (caducan en horas)</td>
+                <td class="py-4 px-4">Enlaces reciclados saturados</td>
+                <td class="py-4 px-4">No recomendadas (cortes y riesgo de malware)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-semibold text-white">Lista Privada CDN / Xtream</td>
+                <td class="py-4 px-4 text-emerald-400 font-bold">99,9% (Anti-Freeze 9.8™)</td>
+                <td class="py-4 px-4">Catálogo completo 4K 60 FPS + EPG + VOD</td>
+                <td class="py-4 px-4">Uso diario en Smart TV, Firestick y multipantalla</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </section>
 
-        <div class="p-6 rounded-2xl bg-[#0F111A] border border-emerald-500/20 shadow-lg">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
-            <Zap class="w-5 h-5" />
+      <!-- Section 2: Why Free Lists Fail -->
+      <section id="por-que-fallan-gratis" class="mb-14 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          2. ¿Por qué las listas IPTV gratis de internet fallan a los 5 minutos?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          Quien busca "lista IPTV {currentYear} gratis" en buscadores suele encontrarse con enlaces públicos que se congelan justo cuando empieza un evento importante. Hay tres causas técnicas claras:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-red-500/20 shadow-lg">
+            <div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center mb-4">
+              <AlertTriangle class="w-5 h-5" />
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Saturación Inmediata</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Una lista pública compartida en internet pasa a tener miles de usuarios concurrentes en minutos. Sin tecnología CDN, el servidor colapsa y el buffering es constante.
+            </p>
           </div>
-          <h3 class="text-base font-bold text-white mb-2">La Solución: Servidor Privado</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">
-            Un servidor dedicado privado con tecnología Anti-Freeze 9.8™ te garantiza acceso permanente, 4K a 60 FPS, guía EPG y soporte técnico 24/7 en español por apenas unos euros al mes.
-          </p>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-amber-500/20 shadow-lg">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+              <ShieldAlert class="w-5 h-5" />
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Caducidad en 24 Horas</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Los enlaces públicos rotan de token o son desactivados casi a diario, obligándote a perder horas buscando nuevas listas M3U en lugar de disfrutar de tu televisor.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0F111A] border border-emerald-500/20 shadow-lg">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+              <Zap class="w-5 h-5" />
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">La Solución: Servidor Privado</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Un servidor privado balanceado con Anti-Freeze 9.8™ garantiza credenciales personales, 4K a 60 FPS, guía EPG y soporte técnico 24/7 en español.
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <!-- Section 3: How to Load a List -->
+      <section id="como-cargar-lista-2026" class="mb-16 scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+          3. ¿Cómo cargar una lista IPTV {currentYear} en tu televisor o móvil?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          Una vez dispongas de tu enlace M3U o tus datos Xtream Codes API, el proceso varía ligeramente según la pantalla que utilices:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-gray-300">
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <div class="flex items-center gap-2 font-bold text-white mb-2">
+              <Layers class="w-4 h-4 text-[#F59E0B]" />
+              <span>Smart TV Samsung y LG</span>
+            </div>
+            <p class="text-gray-400 leading-relaxed">
+              Instala <a href="/smartone-iptv/" class="text-[#F59E0B] hover:underline font-semibold">SmartOne IPTV</a> o <a href="/guides/ibo-player-espana/" class="text-[#F59E0B] hover:underline font-semibold">IBO Player</a>, anota tu dirección MAC / Device ID y carga tu lista desde su portal web oficial.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#0F111A] border border-white/[0.08]">
+            <div class="flex items-center gap-2 font-bold text-white mb-2">
+              <Layers class="w-4 h-4 text-emerald-400" />
+              <span>Fire TV Stick, Android TV y Móvil</span>
+            </div>
+            <p class="text-gray-400 leading-relaxed">
+              Usa <a href="/guides/tivimate-iptv-player-guia/" class="text-[#F59E0B] hover:underline font-semibold">TiviMate</a>, <a href="/guides/iptv-smarters-pro-configurar/" class="text-[#F59E0B] hover:underline font-semibold">IPTV Smarters Pro</a> o <a href="/extra-iptv/" class="text-[#F59E0B] hover:underline font-semibold">Extra IPTV</a> e inicia sesión con Xtream Codes API para máxima velocidad.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <!-- Free Trial Bridge Banner -->
       <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-[#1C0E12] via-[#0F111A] to-[#161926] border border-[#DC2626]/40 text-center mb-16 shadow-2xl">
@@ -113,13 +256,13 @@ const listaFaqs = [
           Prueba Gratuita Sin Tarjeta
         </span>
         <h2 class="text-2xl sm:text-3xl font-black text-white mb-3">
-          Prueba una Lista IPTV Premium Durante 24 Horas
+          Prueba una Lista IPTV {currentYear} Privada Durante 24 Horas
         </h2>
         <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto mb-6">
-          Comprueba por ti mismo la diferencia entre una lista gratis inestable y un servicio privado en 4K Ultra HD. Te enviamos el enlace M3U de prueba a tu WhatsApp al instante.
+          Comprueba por ti mismo la diferencia entre una lista gratis inestable y un servidor privado en 4K Ultra HD. Te enviamos tu enlace M3U y credenciales Xtream al instante por WhatsApp.
         </p>
         <a
-          href="https://wa.me/213550592200?text=Hola%21+Deseo+probar+una+lista+IPTV+premium+durante+24+horas+gratis."
+          href="https://wa.me/213550592200?text=Hola%21+Deseo+probar+una+lista+IPTV+2026+privada+durante+24+horas+gratis."
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#B91C1C] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-all"
@@ -132,7 +275,7 @@ const listaFaqs = [
       <!-- Pricing Plans -->
       <PricingCard />
 
-      <!-- Reviews from users who switched -->
+      <!-- Reviews -->
       <UserReviewsSection />
 
       <!-- FAQs -->
